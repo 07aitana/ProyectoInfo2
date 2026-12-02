@@ -10,7 +10,7 @@ namespace FlightLib
     public class FlightPlanList
     {
         List<FlightPlan> flightPlans = new List<FlightPlan>();
-        Stack<Position> positionHistory = new Stack<Position>();
+        Stack<List<Position>> positionHistory = new Stack<List<Position>>(); // one list of positions per simulation step
 
         // Adds flight p, clears the undo history and returns 0.
         public int AddFlight(FlightPlan p)
@@ -96,26 +96,26 @@ namespace FlightLib
         // Saves positions for undo, then moves the flights still in the air for elapsedMinutes.
         public void Advance(double elapsedMinutes)
         {
+            // If every flight has arrived nothing moves, so no step is saved
             if (AllFlightsHaveArrived())
             {
                 return;
             }
 
+            // Save a copy of every flight's position as one step, so it can be undone
+            List<Position> step = new List<Position>();
             for (int k = 0; k < flightPlans.Count; k++)
             {
                 double x = flightPlans[k].GetCurrentPosition().GetX();
                 double y = flightPlans[k].GetCurrentPosition().GetY();
-                positionHistory.Push(new Position(x, y));
+                step.Add(new Position(x, y));
             }
+            positionHistory.Push(step);
 
-            int i = 0;
-            while (i < flightPlans.Count)
+            // Move every flight (FlightPlan.Advance already does nothing if the flight has arrived)
+            for (int i = 0; i < flightPlans.Count; i++)
             {
-                if (!flightPlans[i].HasArrived())
-                {
-                    flightPlans[i].Advance(elapsedMinutes);
-                }
-                i++;
+                flightPlans[i].Advance(elapsedMinutes);
             }
         }
 
@@ -267,10 +267,11 @@ namespace FlightLib
                 return false;
             }
 
-            // Pop positions in reverse order to match the flights.
-            for (int i = flightPlans.Count - 1; i >= 0; i--)
+            // Take the last saved step and give each flight its position back
+            List<Position> step = positionHistory.Pop();
+            for (int i = 0; i < flightPlans.Count; i++)
             {
-                flightPlans[i].SetCurrentPosition(positionHistory.Pop());
+                flightPlans[i].SetCurrentPosition(step[i]);
             }
             return true;
         }
@@ -296,37 +297,23 @@ namespace FlightLib
             w.Close();
         }
 
-        // Slows flights down in up to 20 rounds to keep them at least safetyDistance km apart.
+        // For each pair of flights, slows the second one down until they are at least safetyDistance km apart.
         // Returns true if no future conflicts remain.
         public bool TryResolveConflicts(double safetyDistance)
         {
-            int attempts = 0;
-
-            while (HasPredictedConflicts(safetyDistance) && attempts < 20)
+            for (int i = 0; i < flightPlans.Count; i++)
             {
-                bool speedChanged = false;
-
-                for (int i = 0; i < flightPlans.Count; i++)
+                for (int j = i + 1; j < flightPlans.Count; j++)
                 {
-                    for (int j = i + 1; j < flightPlans.Count; j++)
+                    // Slow down flight j by 10% until it no longer conflicts with flight i
+                    // (at most 20 times, in case it cannot be solved)
+                    int attempts = 0;
+                    while (flightPlans[i].WillConflictWith(flightPlans[j], safetyDistance) && attempts < 20)
                     {
-                        if (flightPlans[i].WillConflictWith(flightPlans[j], safetyDistance))
-                        {
-                            flightPlans[j].SetSpeed(
-                                flightPlans[j].GetSpeed() * 0.9
-                            );
-
-                            speedChanged = true;
-                        }
+                        flightPlans[j].SetSpeed(flightPlans[j].GetSpeed() * 0.9);
+                        attempts++;
                     }
                 }
-
-                if (!speedChanged)
-                {
-                    break;
-                }
-
-                attempts++;
             }
 
             return !HasPredictedConflicts(safetyDistance);
