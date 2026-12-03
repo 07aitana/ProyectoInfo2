@@ -18,6 +18,7 @@ namespace AirTrafficSimForms
         double maxY;
         bool predictedConflictsChecked = false;
         bool separationAlertShown = false;
+        bool zoneAlertShown = false;
 
         // Sets up the simulation form.
         public SimulationForm()
@@ -40,6 +41,8 @@ namespace AirTrafficSimForms
         public void SetZones(ZoneList zones)
         {
             this.zones = zones;
+
+            CalculateDrawingBounds();
         }
 
         // Finds how much space is needed to draw all the routes and safety circles.
@@ -74,6 +77,21 @@ namespace AirTrafficSimForms
 
             minY = minY - SecurutyRadio;
             maxY = maxY + SecurutyRadio;
+
+            for (int i = 0; i < zones.GetZoneCount(); i++)
+            {
+                Zone zone = zones.GetZone(i);
+
+                double x = zone.GetPosition().GetX();
+                double y = zone.GetPosition().GetY();
+                double radius = zone.GetRadius();
+
+                minX = Math.Min(minX, x - radius);
+                maxX = Math.Max(maxX, x + radius);
+
+                minY = Math.Min(minY, y - radius);
+                maxY = Math.Max(maxY, y + radius);
+            }
 
             if (maxX == minX)
             {
@@ -246,6 +264,7 @@ namespace AirTrafficSimForms
             panelAirspace.Invalidate();
 
             CheckSeparationAlert();
+            CheckZoneAlert();
         }
 
         // Checks for future conflicts and starts the timer (sender and e are unused).
@@ -293,6 +312,7 @@ namespace AirTrafficSimForms
             panelAirspace.Invalidate();
 
             CheckSeparationAlert();
+            CheckZoneAlert();
 
             if (flightPlans.AllFlightsHaveArrived())
             {
@@ -496,6 +516,30 @@ namespace AirTrafficSimForms
                 {
                     MessageBox.Show("Error saving the file");
                 }
+            }
+        }
+
+        // Pauses and warns once each time a flight enters a restricted zone
+        private void CheckZoneAlert()
+        {
+            string message = flightPlans.CheckZones(zones);
+
+            if (message != "")
+            {
+                if (!zoneAlertShown)
+                {
+                    zoneAlertShown = true;
+
+                    timer1.Stop();
+
+                    MessageBox.Show(
+                        "WARNING: restricted zone!\n" + message + "The simulation has been paused. Press Start to continue."
+                    );
+                }
+            }
+            else
+            {
+                zoneAlertShown = false;
             }
         }
     }

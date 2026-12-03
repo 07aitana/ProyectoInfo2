@@ -36,6 +36,8 @@
             this.LoadFlightsBtn = new System.Windows.Forms.Button();
             this.LoadZonesBtn = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
+            this.AddZoneBtn = new System.Windows.Forms.Button();
+            this.label8 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -75,7 +77,7 @@
             this.AddFlightBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.AddFlightBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.AddFlightBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.AddFlightBtn.Location = new System.Drawing.Point(504, 150);
+            this.AddFlightBtn.Location = new System.Drawing.Point(272, 150);
             this.AddFlightBtn.Name = "AddFlightBtn";
             this.AddFlightBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.AddFlightBtn.Size = new System.Drawing.Size(212, 80);
@@ -97,7 +99,7 @@
             this.SimulationBtn.Location = new System.Drawing.Point(40, 350);
             this.SimulationBtn.Name = "SimulationBtn";
             this.SimulationBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.SimulationBtn.Size = new System.Drawing.Size(444, 80);
+            this.SimulationBtn.Size = new System.Drawing.Size(212, 80);
             this.SimulationBtn.TabIndex = 5;
             this.SimulationBtn.Text = "Simulation";
             this.SimulationBtn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -113,7 +115,7 @@
             this.SettingsBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SettingsBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.SettingsBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.SettingsBtn.Location = new System.Drawing.Point(40, 250);
+            this.SettingsBtn.Location = new System.Drawing.Point(504, 150);
             this.SettingsBtn.Name = "SettingsBtn";
             this.SettingsBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.SettingsBtn.Size = new System.Drawing.Size(212, 80);
@@ -162,9 +164,9 @@
             this.label4.ForeColor = System.Drawing.Color.LightSteelBlue;
             this.label4.Location = new System.Drawing.Point(42, 396);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(440, 25);
+            this.label4.Size = new System.Drawing.Size(208, 25);
             this.label4.TabIndex = 9;
-            this.label4.Text = "Open deconflicting tool";
+            this.label4.Text = "Deconflicting tool";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label4.Click += new System.EventHandler(this.SimulationBtn_Click);
             // 
@@ -173,7 +175,7 @@
             this.label5.BackColor = System.Drawing.Color.White;
             this.label5.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label5.ForeColor = System.Drawing.Color.Gray;
-            this.label5.Location = new System.Drawing.Point(506, 196);
+            this.label5.Location = new System.Drawing.Point(274, 196);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(208, 25);
             this.label5.TabIndex = 10;
@@ -186,7 +188,7 @@
             this.label6.BackColor = System.Drawing.Color.White;
             this.label6.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label6.ForeColor = System.Drawing.Color.Gray;
-            this.label6.Location = new System.Drawing.Point(42, 296);
+            this.label6.Location = new System.Drawing.Point(506, 196);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(208, 25);
             this.label6.TabIndex = 11;
@@ -203,7 +205,7 @@
             this.LoadZonesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.LoadZonesBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.LoadZonesBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.LoadZonesBtn.Location = new System.Drawing.Point(272, 150);
+            this.LoadZonesBtn.Location = new System.Drawing.Point(40, 250);
             this.LoadZonesBtn.Name = "LoadZonesBtn";
             this.LoadZonesBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.LoadZonesBtn.Size = new System.Drawing.Size(212, 80);
@@ -218,13 +220,45 @@
             this.label7.BackColor = System.Drawing.Color.White;
             this.label7.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label7.ForeColor = System.Drawing.Color.Gray;
-            this.label7.Location = new System.Drawing.Point(274, 196);
+            this.label7.Location = new System.Drawing.Point(42, 296);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(208, 25);
             this.label7.TabIndex = 14;
             this.label7.Text = "Restricted areas from TXT";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label7.Click += new System.EventHandler(this.LoadZonesBtn_Click);
+            // 
+            // AddZoneBtn
+            // 
+            this.AddZoneBtn.BackColor = System.Drawing.Color.White;
+            this.AddZoneBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.AddZoneBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.AddZoneBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.AddZoneBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AddZoneBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.AddZoneBtn.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.AddZoneBtn.Location = new System.Drawing.Point(272, 250);
+            this.AddZoneBtn.Name = "AddZoneBtn";
+            this.AddZoneBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.AddZoneBtn.Size = new System.Drawing.Size(212, 80);
+            this.AddZoneBtn.TabIndex = 15;
+            this.AddZoneBtn.Text = "Add Zone";
+            this.AddZoneBtn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.AddZoneBtn.UseVisualStyleBackColor = false;
+            this.AddZoneBtn.Click += new System.EventHandler(this.AddZoneBtn_Click);
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.White;
+            this.label8.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label8.ForeColor = System.Drawing.Color.Gray;
+            this.label8.Location = new System.Drawing.Point(274, 296);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(208, 25);
+            this.label8.TabIndex = 16;
+            this.label8.Text = "Draw a restricted area";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label8.Click += new System.EventHandler(this.AddZoneBtn_Click);
             // 
             // panelHeader
             // 
@@ -243,6 +277,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(760, 470);
+            this.Controls.Add(this.label8);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
@@ -250,6 +285,7 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.LoadFlightsBtn);
             this.Controls.Add(this.LoadZonesBtn);
+            this.Controls.Add(this.AddZoneBtn);
             this.Controls.Add(this.SettingsBtn);
             this.Controls.Add(this.SimulationBtn);
             this.Controls.Add(this.AddFlightBtn);
@@ -281,6 +317,8 @@
         private System.Windows.Forms.Panel panelHeader;
         private System.Windows.Forms.Button LoadZonesBtn;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Button AddZoneBtn;
+        private System.Windows.Forms.Label label8;
     }
 }
 

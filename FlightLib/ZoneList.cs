@@ -12,9 +12,23 @@ namespace FlightLib
         List<Zone> zones = new List<Zone>(); // restricted zones of the airspace
 
         // Adds zone z to the list.
-        public void AddZone(Zone z)
+        public bool AddZone(Zone z)
         {
-            zones.Add(z);
+            bool found = false;
+            for (int i = 0; i < zones.Count; i++)
+            {
+                if (z.GetName() == zones[i].GetName())
+                {
+                    found = true;
+                }                
+            }
+
+            if (!found)
+            {
+                zones.Add(z);
+                return true;
+            }
+            return false;
         }
 
         // Returns the zone at index i, or null if i is outside the list.
@@ -117,5 +131,6 @@ namespace FlightLib
 
             return result;
         }
+
     }
 }

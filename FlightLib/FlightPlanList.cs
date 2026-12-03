@@ -335,5 +335,25 @@ namespace FlightLib
 
             return false;
         }
+
+        // Returns one line for each flight that is inside a restricted zone,
+        // or "" if no flight is inside any zone.
+        public string CheckZones(ZoneList zones)
+        {
+            string message = "";
+
+            for (int i = 0; i < flightPlans.Count; ++i)
+            {
+                for (int j = 0; j < zones.GetZoneCount(); ++j)
+                {
+                    if (zones.GetZone(j).IsInside(flightPlans[i].GetCurrentPosition()) == true)
+                    {
+                        message += flightPlans[i].GetId() + " is inside " + zones.GetZone(j).GetName() + "\n";
+                    }
+                }
+            }
+
+            return message;
+        }
     }
 }
