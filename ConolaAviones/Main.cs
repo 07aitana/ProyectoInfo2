@@ -14,6 +14,7 @@ namespace AirTrafficSimForms
     public partial class MainForm : Form
     {
         FlightPlanList flightPlans = new FlightPlanList();
+        ZoneList zones = new ZoneList();
         double cycleTime;
         double safetyDistance;
         bool settingsLoaded;
@@ -105,6 +106,46 @@ namespace AirTrafficSimForms
             AddFlightForm addFlightForm = new AddFlightForm();
             addFlightForm.SetFlightPlans(flightPlans);
             addFlightForm.ShowDialog();
+        }
+
+        // Lets the user choose a restricted zones file and shows whether it loaded (sender and e are unused).
+        private void LoadZonesBtn_Click(object sender, EventArgs e)
+        {
+            openFileDialog1.Filter = "Text files (*.txt)|*.txt";
+            openFileDialog1.Title = "Select a restricted zones file";
+
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    int result = zones.LoadZones(openFileDialog1.FileName);
+
+                    if (result == 0)
+                    {
+                        MessageBox.Show(zones.GetZoneCount() + " zones loaded successfully.");
+                    }
+                    else if (result == -1)
+                    {
+                        MessageBox.Show("The file does not exist.");
+                    }
+                    else if (result == -2)
+                    {
+                        MessageBox.Show("The file does not contain any zone.");
+                    }
+                    else if (result == -3)
+                    {
+                        MessageBox.Show("The file has a wrong line. Each line must be:\nName X Y Radius\n(radius must be greater than 0).\nNo zones have been loaded.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("The file has two zones with the same name. No zones have been loaded.");
+                    }
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Error loading the zones file. Please check its contents.");
+                }
+            }
         }
     }
 }
