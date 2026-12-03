@@ -97,6 +97,7 @@ namespace AirTrafficSimForms
 
             SimulationForm simulationForm = new SimulationForm();
             simulationForm.ConfigureSimulation(flightPlans, cycleTime, safetyDistance);
+            simulationForm.SetZones(zones);
             simulationForm.ShowDialog();
         }
 

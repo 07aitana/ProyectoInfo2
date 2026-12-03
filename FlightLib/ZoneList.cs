@@ -9,27 +9,33 @@ namespace FlightLib
 {
     public class ZoneList
     {
-        List<Zone> listZones = new List<Zone>();
+        List<Zone> zones = new List<Zone>(); // restricted zones of the airspace
 
+        // Adds zone z to the list.
         public void AddZone(Zone z)
         {
-            listZones.Add(z);
+            zones.Add(z);
         }
 
+        // Returns the zone at index i, or null if i is outside the list.
         public Zone GetZone(int i)
         {
-            if (i < 0 || i >= listZones.Count)
+            if (i < 0 || i >= zones.Count)
             {
                 return null;
             }
-            return listZones[i];
+            return zones[i];
         }
 
+        // Returns how many zones there are in the list.
         public int GetZoneCount()
         {
-            return listZones.Count;
+            return zones.Count;
         }
 
+        // Reads the zones from the text file filePath (one zone per line: Name X Y Radius).
+        // Returns 0 if it went well, -1 if the file does not exist, -2 if it has no zones,
+        // -3 if a line is wrong and -4 if two zones have the same name. If there is an error, no zones are loaded.
         public int LoadZones(string filePath)
         {
             if (!File.Exists(filePath))
@@ -106,7 +112,7 @@ namespace FlightLib
 
             if (result == 0)
             {
-                listZones = loadedZones;
+                zones = loadedZones;
             }
 
             return result;

@@ -2,12 +2,14 @@
 using System.Drawing;
 using System.Windows.Forms;
 using FlightLib;
+using System.Drawing.Drawing2D;
 
 namespace AirTrafficSimForms
 {
     public partial class SimulationForm : Form
     {
         FlightPlanList flightPlans;
+        ZoneList zones = new ZoneList(); // restricted zones (empty if no file was loaded)
         double CycleTime;
         double SafetyDistance;
         double minX;
@@ -32,6 +34,12 @@ namespace AirTrafficSimForms
             this.SafetyDistance = safetyDistance;
 
             CalculateDrawingBounds();
+        }
+
+        // Receives the restricted zones to draw and check during the simulation.
+        public void SetZones(ZoneList zones)
+        {
+            this.zones = zones;
         }
 
         // Finds how much space is needed to draw all the routes and safety circles.
@@ -105,6 +113,7 @@ namespace AirTrafficSimForms
             double scaleX = width / (maxX - minX);
             double scaleY = height / (maxY - minY);
             double scale = Math.Min(scaleX, scaleY);
+            DrawZones(g, margin, scale);
 
             // Each circle has half the safety distance as its radius.
             int radius = Convert.ToInt32(SafetyDistance / 2 * scale);
@@ -200,6 +209,33 @@ namespace AirTrafficSimForms
             }
         }
 
+        // draws the restricted zones
+        private void DrawZones(Graphics g, double margin, double scale)
+        {
+            Pen zonePen = new Pen(Color.Red, 2);
+            zonePen.DashStyle = DashStyle.Dash;
+
+            HatchBrush zoneHatch = new HatchBrush(HatchStyle.BackwardDiagonal, Color.LightCoral, Color.Transparent);
+
+            for (int i = 0; i < zones.GetZoneCount(); i++)
+            {
+                Zone zone = zones.GetZone(i);
+
+                double x = zone.GetPosition().GetX();
+                double y = zone.GetPosition().GetY();
+
+                int px = Convert.ToInt32(margin + (x - minX) * scale);
+                int py = Convert.ToInt32(margin + (maxY - y) * scale);
+                int r = Convert.ToInt32(zone.GetRadius() * scale);
+
+                g.FillEllipse(zoneHatch, px - r, py - r, r * 2, r * 2);
+                g.DrawEllipse(zonePen, px - r, py - r, r * 2, r * 2);
+
+                g.DrawEllipse(zonePen, px - r, py - r, r * 2, r * 2);
+                g.DrawString(zone.GetName(), this.Font, Brushes.Red, px - r, py - r - 15);
+            }
+        }
+
         // Moves the flights one step and warns if they get too close (sender and e are unused).
         private void btnmove_Click(object sender, EventArgs e)
         {
@@ -286,7 +322,7 @@ namespace AirTrafficSimForms
             double scaleX = width / (maxX - minX);
             double scaleY = height / (maxY - minY);
             double scale = Math.Min(scaleX, scaleY);
-
+            
             for (int i = 0; i < flightPlans.GetFlightCount(); i++)
             {
                 FlightPlan flight = flightPlans.GetFlightPlan(i);
