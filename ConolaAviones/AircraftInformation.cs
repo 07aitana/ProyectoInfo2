@@ -40,7 +40,7 @@ namespace AirTrafficSimForms
             dataGridView1.AllowUserToAddRows = false;
 
             dataGridView1.ColumnCount = 2;
-            dataGridView1.RowCount = 7;
+            dataGridView1.RowCount = 8;
 
             dataGridView1.Columns[0].HeaderText = "Field";
             dataGridView1.Columns[1].HeaderText = "Value";
@@ -66,6 +66,9 @@ namespace AirTrafficSimForms
             dataGridView1.Rows[6].Cells[0].Value = "Speed (km/h)";
             dataGridView1.Rows[6].Cells[1].Value = flight.GetSpeed();
 
+            dataGridView1.Rows[7].Cells[0].Value = "Flight Level (FL)";
+            dataGridView1.Rows[7].Cells[1].Value = flight.GetLevel();
+
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ReadOnly = true;
 
@@ -90,6 +93,7 @@ namespace AirTrafficSimForms
 
             dataGridView1.Rows[6].Cells[1].Value =
                 flight.GetSpeed();
+            dataGridView1.Rows[7].Cells[1].Value = flight.GetLevel();
         }
 
         // Updates the table each time the timer fires (sender and e are unused).

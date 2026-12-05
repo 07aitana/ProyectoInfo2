@@ -154,5 +154,14 @@ namespace AirTrafficSimForms
         {
             // TODO (Emma): open AddZoneForm, give it the zones and show it.
         }
+
+        private void SpeedChangesBtn_Click(object sender, EventArgs e)
+        {
+            SpeedChangesForm changesForm = new SpeedChangesForm();
+
+            changesForm.SetSpeedChanges(flightPlans.GetSpeedChanges());
+
+            changesForm.ShowDialog();
+        }
     }
 }

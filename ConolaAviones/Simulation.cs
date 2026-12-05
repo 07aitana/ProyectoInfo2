@@ -199,7 +199,7 @@ namespace AirTrafficSimForms
                     );
 
                     g.DrawString(" "+
-                        flight.GetId() + " (ARRIVED)",
+                        flight.GetId() + " FL" + flight.GetLevel() + " (ARRIVED)",
                         this.Font,
                         Brushes.Green,
                         px + 10,
@@ -217,7 +217,7 @@ namespace AirTrafficSimForms
                     );
 
                     g.DrawString(" "+
-                        flight.GetId(),
+                        flight.GetId() + " FL" + flight.GetLevel(),
                         this.Font,
                         Brushes.Blue,
                         px + 10,
@@ -402,18 +402,30 @@ namespace AirTrafficSimForms
 
             if (proposedFlights.TryResolveConflicts(SafetyDistance))
             {
-                string message = "Recommended speeds:\n\n";
+                string message = "Recommended changes:\n\n";
 
                 for (int a = 0; a < flightPlans.GetFlightCount(); a++)
                 {
                     FlightPlan original = flightPlans.GetFlightPlan(a);
                     FlightPlan updatedFlight = proposedFlights.GetFlightPlan(a);
 
-                    if (original.GetSpeed() != updatedFlight.GetSpeed())
+                    if (original.GetSpeed() != updatedFlight.GetSpeed() || original.GetLevel() != updatedFlight.GetLevel())
                     {
                         message += "Flight: " + original.GetId() + "\n";
-                        message += "Old speed: " + original.GetSpeed() + "\n";
-                        message += "New speed: " + updatedFlight.GetSpeed() + "\n\n";
+
+                        if (original.GetSpeed() != updatedFlight.GetSpeed())
+                        {
+                            message += "Old speed: " + original.GetSpeed() + "\n";
+                            message += "New speed: " + updatedFlight.GetSpeed() + "\n";
+                        }
+
+                        if (original.GetLevel() != updatedFlight.GetLevel())
+                        {
+                            message += "Old level: FL" + original.GetLevel() + "\n";
+                            message += "New level: FL" + updatedFlight.GetLevel() + "\n";
+                        }
+
+                        message += "\n";
                     }
                 }
 

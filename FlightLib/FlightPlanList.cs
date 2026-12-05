@@ -10,6 +10,7 @@ namespace FlightLib
     public class FlightPlanList
     {
         List<FlightPlan> flightPlans = new List<FlightPlan>();
+        List<SpeedChange> speedChanges = new List<SpeedChange>();
         Stack<List<Position>> positionHistory = new Stack<List<Position>>(); // one list of positions per simulation step
         string arrivalReport = ""; // landing order written by SequenceArrivals
 
@@ -74,14 +75,50 @@ namespace FlightLib
             return copy;
         }
 
-        // Copies speeds from the list otra. Both lists must have the same flight order.
+        
         public void CopySpeedsFrom(FlightPlanList list)
         {
+            // Copies speeds and flight levels and records the changes.
             for (int i = 0; i < flightPlans.Count; i++)
             {
-                flightPlans[i].SetSpeed(list.GetFlightPlan(i).GetSpeed());
+                FlightPlan oldFlight = flightPlans[i];
+                FlightPlan newFlight = list.GetFlightPlan(i);
+
+                // Checks whether the speed or flight level has changed.
+                if (oldFlight.GetSpeed() != newFlight.GetSpeed() ||
+                    oldFlight.GetLevel() != newFlight.GetLevel())
+                {
+                    SpeedChange change = new SpeedChange(
+                        oldFlight.GetId(),
+                        oldFlight.GetAirline(),
+                        oldFlight.GetSpeed(),
+                        newFlight.GetSpeed(),
+                        oldFlight.GetLevel(),
+                        newFlight.GetLevel());
+
+                    AddSpeedChange(change);
+                }
+
+                // Applies the new speed and flight level.
+                oldFlight.SetSpeed(newFlight.GetSpeed());
+                oldFlight.SetLevel(newFlight.GetLevel());
             }
         }
+
+
+        // Adds a speed or flight level change to the list.
+        public void AddSpeedChange(SpeedChange change)
+        {
+            speedChanges.Add(change);
+        }
+
+
+        // Returns the list of speed and flight level changes.
+        public List<SpeedChange> GetSpeedChanges()
+        {
+            return speedChanges;
+        }
+
 
         // Returns the number of flights in the list.
         public int GetFlightCount()
@@ -304,25 +341,51 @@ namespace FlightLib
 
         // For each pair of flights, slows the second one down until they are at least safetyDistance km apart.
         // Returns true if no future conflicts remain.
+
         public bool TryResolveConflicts(double safetyDistance)
         {
             for (int i = 0; i < flightPlans.Count; i++)
             {
                 for (int j = i + 1; j < flightPlans.Count; j++)
                 {
-                    // Slow down flight j by 10% until it no longer conflicts with flight i
-                    // (at most 20 times, in case it cannot be solved)
-                    int attempts = 0;
-                    while (flightPlans[i].WillConflictWith(flightPlans[j], safetyDistance) && attempts < 20)
+                    if (flightPlans[i].WillConflictWith(flightPlans[j], safetyDistance))
                     {
-                        flightPlans[j].SetSpeed(flightPlans[j].GetSpeed() * 0.9);
-                        attempts++;
+                        int newLevel = flightPlans[j].GetLevel() + 10;
+                        bool levelAvailable = true;
+
+                        // Check if another flight is already at the new level
+                        for (int k = 0; k < flightPlans.Count; k++)
+                        {
+                            if (k != j && flightPlans[k].GetLevel() == newLevel)
+                            {
+                                levelAvailable = false;
+                            }
+                        }
+
+                        // Try to solve the conflict by increasing the flight level
+                        if (levelAvailable)
+                        {
+                            flightPlans[j].SetLevel(newLevel);
+                        }
+                        else
+                        {
+                            // If the level is occupied, reduce speed as before
+                            int attempts = 0;
+
+                            while (flightPlans[i].WillConflictWith(flightPlans[j], safetyDistance)
+                                && attempts < 20)
+                            {
+                                flightPlans[j].SetSpeed(flightPlans[j].GetSpeed() * 0.9);
+                                attempts++;
+                            }
+                        }
                     }
                 }
             }
 
             return !HasPredictedConflicts(safetyDistance);
         }
+
 
         // Returns true if any two flights are closer than safetyDistance (km) right now.
         public bool HasCurrentConflicts(double safetyDistance)

@@ -110,6 +110,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SpeedChangesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SpeedChangesForm.Designer.cs">
+      <DependentUpon>SpeedChangesForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Velocity.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -154,6 +160,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="SpeedChangesForm.resx">
+      <DependentUpon>SpeedChangesForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Velocity.resx">
       <DependentUpon>Velocity.cs</DependentUpon>
     </EmbeddedResource>

@@ -44,6 +44,8 @@
             this.label6 = new System.Windows.Forms.Label();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panelHeader = new System.Windows.Forms.Panel();
+            this.SpeedChangesBtn = new System.Windows.Forms.Button();
+            this.label9 = new System.Windows.Forms.Label();
             this.panelHeader.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -144,58 +146,6 @@
             this.LoadFlightsBtn.UseVisualStyleBackColor = false;
             this.LoadFlightsBtn.Click += new System.EventHandler(this.LoadFlightsBtn_Click);
             // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.White;
-            this.label3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label3.ForeColor = System.Drawing.Color.Gray;
-            this.label3.Location = new System.Drawing.Point(42, 196);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(208, 25);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Import flights from TXT";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label3.Click += new System.EventHandler(this.LoadFlightsBtn_Click);
-            // 
-            // label4
-            // 
-            this.label4.BackColor = System.Drawing.Color.RoyalBlue;
-            this.label4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label4.ForeColor = System.Drawing.Color.LightSteelBlue;
-            this.label4.Location = new System.Drawing.Point(42, 396);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(208, 25);
-            this.label4.TabIndex = 9;
-            this.label4.Text = "Deconflicting tool";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label4.Click += new System.EventHandler(this.SimulationBtn_Click);
-            // 
-            // label5
-            // 
-            this.label5.BackColor = System.Drawing.Color.White;
-            this.label5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label5.ForeColor = System.Drawing.Color.Gray;
-            this.label5.Location = new System.Drawing.Point(274, 196);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(208, 25);
-            this.label5.TabIndex = 10;
-            this.label5.Text = "Manual entry or autofill";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label5.Click += new System.EventHandler(this.AddFlightBtn_Click);
-            // 
-            // label6
-            // 
-            this.label6.BackColor = System.Drawing.Color.White;
-            this.label6.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label6.ForeColor = System.Drawing.Color.Gray;
-            this.label6.Location = new System.Drawing.Point(506, 196);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(208, 25);
-            this.label6.TabIndex = 11;
-            this.label6.Text = "Simulation parameters";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label6.Click += new System.EventHandler(this.SettingsBtn_Click);
-            // 
             // LoadZonesBtn
             // 
             this.LoadZonesBtn.BackColor = System.Drawing.Color.White;
@@ -260,6 +210,58 @@
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label8.Click += new System.EventHandler(this.AddZoneBtn_Click);
             // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.White;
+            this.label3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label3.ForeColor = System.Drawing.Color.Gray;
+            this.label3.Location = new System.Drawing.Point(42, 196);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(208, 25);
+            this.label3.TabIndex = 8;
+            this.label3.Text = "Import flights from TXT";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label3.Click += new System.EventHandler(this.LoadFlightsBtn_Click);
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.RoyalBlue;
+            this.label4.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label4.ForeColor = System.Drawing.Color.LightSteelBlue;
+            this.label4.Location = new System.Drawing.Point(42, 396);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(208, 25);
+            this.label4.TabIndex = 9;
+            this.label4.Text = "Deconflicting tool";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label4.Click += new System.EventHandler(this.SimulationBtn_Click);
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.White;
+            this.label5.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label5.ForeColor = System.Drawing.Color.Gray;
+            this.label5.Location = new System.Drawing.Point(274, 196);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(208, 25);
+            this.label5.TabIndex = 10;
+            this.label5.Text = "Manual entry or autofill";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label5.Click += new System.EventHandler(this.AddFlightBtn_Click);
+            // 
+            // label6
+            // 
+            this.label6.BackColor = System.Drawing.Color.White;
+            this.label6.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label6.ForeColor = System.Drawing.Color.Gray;
+            this.label6.Location = new System.Drawing.Point(506, 196);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(208, 25);
+            this.label6.TabIndex = 11;
+            this.label6.Text = "Simulation parameters";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label6.Click += new System.EventHandler(this.SettingsBtn_Click);
+            // 
             // panelHeader
             // 
             this.panelHeader.BackColor = System.Drawing.Color.MidnightBlue;
@@ -271,12 +273,42 @@
             this.panelHeader.Size = new System.Drawing.Size(760, 120);
             this.panelHeader.TabIndex = 12;
             // 
+            // SpeedChangesBtn
+            // 
+            this.SpeedChangesBtn.BackColor = System.Drawing.Color.White;
+            this.SpeedChangesBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.SpeedChangesBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.SpeedChangesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SpeedChangesBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.SpeedChangesBtn.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.SpeedChangesBtn.Location = new System.Drawing.Point(504, 250);
+            this.SpeedChangesBtn.Name = "SpeedChangesBtn";
+            this.SpeedChangesBtn.Size = new System.Drawing.Size(212, 80);
+            this.SpeedChangesBtn.TabIndex = 17;
+            this.SpeedChangesBtn.Text = "Speed Changes";
+            this.SpeedChangesBtn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.SpeedChangesBtn.UseVisualStyleBackColor = false;
+            this.SpeedChangesBtn.Click += new System.EventHandler(this.SpeedChangesBtn_Click);
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.Color.White;
+            this.label9.ForeColor = System.Drawing.Color.Gray;
+            this.label9.Location = new System.Drawing.Point(531, 296);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(150, 23);
+            this.label9.TabIndex = 18;
+            this.label9.Text = "Recorded changes";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(760, 470);
+            this.Controls.Add(this.label9);
+            this.Controls.Add(this.SpeedChangesBtn);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.label6);
@@ -299,6 +331,7 @@
             this.Text = "AirTrafficSim - Main menu";
             this.panelHeader.ResumeLayout(false);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -319,6 +352,8 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button AddZoneBtn;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Button SpeedChangesBtn;
+        private System.Windows.Forms.Label label9;
     }
 }
 

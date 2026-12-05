@@ -135,21 +135,34 @@ namespace FlightLib
             return result;
         }
 
-        // Returns true if flight b is closer than safetyDistance (km) right now.
+
+        // Returns true if flight b is closer than safetyDistance (km) right now
+        // and both flights are at the same flight level.
         public bool IsInConflictWith(FlightPlan b, double safetyDistance)
         {
             bool conflicto = false;
 
-            if (this.DistanceTo(b) < safetyDistance)
+            if (this.GetLevel() == b.GetLevel())
             {
-                conflicto = true;
+                if (this.DistanceTo(b) < safetyDistance)
+                {
+                    conflicto = true;
+                }
             }
+
             return conflicto;
         }
+
 
         // Returns true if flight b will come closer than safetyDistance (km) at current speeds.
         public bool WillConflictWith(FlightPlan b, double safetyDistance)
         {
+
+            if (this.GetLevel() != b.GetLevel())
+            {
+                return false;
+            }
+
             double x1 = currentPosition.GetX();
             double y1 = currentPosition.GetY();
             double x2 = b.currentPosition.GetX();

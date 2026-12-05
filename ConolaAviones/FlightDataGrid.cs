@@ -32,7 +32,7 @@ namespace AirTrafficSimForms
         {
             vuelosGrid.AllowUserToAddRows = false;
 
-            vuelosGrid.ColumnCount = 5;
+            vuelosGrid.ColumnCount = 6;
             vuelosGrid.RowCount = flightPlans.GetFlightCount();
 
             vuelosGrid.Columns[0].HeaderText = "Id";
@@ -40,6 +40,7 @@ namespace AirTrafficSimForms
             vuelosGrid.Columns[2].HeaderText = "Speed (km/h)";
             vuelosGrid.Columns[3].HeaderText = "X";
             vuelosGrid.Columns[4].HeaderText = "Y";
+            vuelosGrid.Columns[5].HeaderText = "Level";
 
             for (int i = 0; i < flightPlans.GetFlightCount(); i++)
             {
@@ -50,6 +51,7 @@ namespace AirTrafficSimForms
                 vuelosGrid.Rows[i].Cells[2].Value = flight.GetSpeed();
                 vuelosGrid.Rows[i].Cells[3].Value = flight.GetCurrentPosition().GetX().ToString("F2");
                 vuelosGrid.Rows[i].Cells[4].Value = flight.GetCurrentPosition().GetY().ToString("F2");
+                vuelosGrid.Rows[i].Cells[5].Value = flight.GetLevel();
             }
 
             vuelosGrid.ClearSelection();

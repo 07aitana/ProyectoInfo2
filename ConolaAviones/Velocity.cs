@@ -37,6 +37,7 @@ namespace AirTrafficSimForms
         }
 
         // Checks the new speed and updates the selected flight and its table row (sender and e are unused).
+
         private void UpDateBtn_Click(object sender, EventArgs e)
         {
             if (selectedRowIndex == -1)
@@ -58,6 +59,22 @@ namespace AirTrafficSimForms
                 string id = Convert.ToString(vuelosGrid.Rows[selectedRowIndex].Cells[0].Value);
                 FlightPlan flight = flightPlans.FindFlightById(id);
 
+                // Saves the old speed before changing it.
+                double oldSpeed = flight.GetSpeed();
+                int oldLevel = flight.GetLevel();
+
+                // Records the speed change.
+                SpeedChange change = new SpeedChange(
+                    flight.GetId(),
+                    flight.GetAirline(),
+                    oldSpeed,
+                    speed,
+                    oldLevel,
+                    oldLevel);
+
+                flightPlans.AddSpeedChange(change);
+
+                // Applies the new speed.
                 flight.SetSpeed(speed);
 
                 vuelosGrid.Rows[selectedRowIndex].Cells[1].Value = speed;
@@ -70,19 +87,21 @@ namespace AirTrafficSimForms
             }
         }
 
+
         // Fills the table with the flights, their speeds and positions (sender and e are unused).
         private void Velocity_Load(object sender, EventArgs e)
         {
             vuelosGrid.AllowUserToAddRows = false;
             vuelosGrid.ReadOnly = true;
 
-            vuelosGrid.ColumnCount = 4;
+            vuelosGrid.ColumnCount = 5;
             vuelosGrid.RowCount = flightPlans.GetFlightCount();
 
             vuelosGrid.Columns[0].HeaderText = "Id";
             vuelosGrid.Columns[1].HeaderText = "Speed (km/h)";
             vuelosGrid.Columns[2].HeaderText = "X";
             vuelosGrid.Columns[3].HeaderText = "Y";
+            vuelosGrid.Columns[4].HeaderText = "Level";
 
             for (int i = 0; i < flightPlans.GetFlightCount(); i++)
             {
@@ -94,6 +113,7 @@ namespace AirTrafficSimForms
                     flight.GetCurrentPosition().GetX().ToString("F2");
                 vuelosGrid.Rows[i].Cells[3].Value =
                     flight.GetCurrentPosition().GetY().ToString("F2");
+                vuelosGrid.Rows[i].Cells[4].Value = flight.GetLevel();
             }
 
             vuelosGrid.ClearSelection();
