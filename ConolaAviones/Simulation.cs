@@ -542,5 +542,56 @@ namespace AirTrafficSimForms
                 zoneAlertShown = false;
             }
         }
+
+        // Proposes speed changes so that flights to the same destination arrive separated by the
+        // minutes written in txtSeparation, and applies them if the user agrees (sender and e are unused).
+        private void btnArrivalSequence_Click(object sender, EventArgs e)
+        {
+            double separation;
+            try
+            {
+                separation = Convert.ToDouble(txtSeparation.Text);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Please write the separation between arrivals in minutes (a number).");
+                return;
+            }
+
+            if (separation <= 0)
+            {
+                MessageBox.Show("The separation must be greater than 0.");
+                return;
+            }
+
+            timer1.Stop();
+
+            // The new speeds are calculated on a copy, like the conflict resolution
+            FlightPlanList proposedFlights = flightPlans.Copy();
+            bool changed = proposedFlights.SequenceArrivals(separation);
+            string report = proposedFlights.GetArrivalReport();
+
+            if (!changed)
+            {
+                MessageBox.Show(report + "No speed changes are needed.", "Arrival sequence");
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show(
+                report + "Do you want to apply these speed changes?",
+                "Arrival sequence",
+                MessageBoxButtons.YesNo);
+
+            if (answer == DialogResult.Yes)
+            {
+                flightPlans.CopySpeedsFrom(proposedFlights);
+                panelAirspace.Invalidate();
+                MessageBox.Show("Speed changes applied.");
+
+                // A speed change can create a new conflict, so we check the conflicts again
+                predictedConflictsChecked = false;
+                CheckForPredictedConflicts();
+            }
+        }
     }
 }

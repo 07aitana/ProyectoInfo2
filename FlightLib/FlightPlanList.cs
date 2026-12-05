@@ -11,6 +11,7 @@ namespace FlightLib
     {
         List<FlightPlan> flightPlans = new List<FlightPlan>();
         Stack<List<Position>> positionHistory = new Stack<List<Position>>(); // one list of positions per simulation step
+        string arrivalReport = ""; // landing order written by SequenceArrivals
 
         // Adds flight p, clears the undo history and returns 0.
         public int AddFlight(FlightPlan p)
@@ -358,6 +359,128 @@ namespace FlightLib
             }
 
             return message;
+        }
+
+        // ---------------- Arrival sequencer ----------------
+
+        // Returns the minutes flight p still needs to reach its destination at its current speed.
+        private double MinutesToArrival(FlightPlan p)
+        {
+            double distance = p.GetCurrentPosition().DistanceTo(p.GetDestination());
+            return distance / p.GetSpeed() * 60;
+        }
+
+        // Returns true if flights a and b have the same destination.
+        private bool SameDestination(FlightPlan a, FlightPlan b)
+        {
+            bool same = false;
+            if (a.GetDestination().GetX() == b.GetDestination().GetX() && a.GetDestination().GetY() == b.GetDestination().GetY())
+            {
+                same = true;
+            }
+            return same;
+        }
+
+        // Sorts the flights of group from first to last arrival (selection sort, as in BLO3).
+        private void SortByArrival(List<FlightPlan> group)
+        {
+            int i = 0;
+            while (i < group.Count)
+            {
+                int min = i;
+                int j = i + 1;
+                while (j < group.Count)
+                {
+                    if (MinutesToArrival(group[j]) < MinutesToArrival(group[min]))
+                    {
+                        min = j;
+                    }
+                    j = j + 1;
+                }
+                FlightPlan aux = group[min];
+                group[min] = group[i];
+                group[i] = aux;
+                i = i + 1;
+            }
+        }
+
+        // Changes speeds so that flights going to the same destination arrive at least
+        // separationMinutes after each other. Also writes the landing order in arrivalReport.
+        // Returns true if any speed was changed and false if no change was needed.
+        public bool SequenceArrivals(double separationMinutes)
+        {
+            bool changed = false;
+            arrivalReport = "";
+            List<FlightPlan> grouped = new List<FlightPlan>(); // flights already put in a group
+
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                FlightPlan first = flightPlans[i];
+
+                if (!first.HasArrived() && !grouped.Contains(first))
+                {
+                    // Group of flights still flying to the same destination as first
+                    List<FlightPlan> group = new List<FlightPlan>();
+                    for (int j = i; j < flightPlans.Count; j++)
+                    {
+                        if (!flightPlans[j].HasArrived() && SameDestination(first, flightPlans[j]))
+                        {
+                            group.Add(flightPlans[j]);
+                            grouped.Add(flightPlans[j]);
+                        }
+                    }
+
+                    if (group.Count > 1)
+                    {
+                        SortByArrival(group);
+
+                        arrivalReport += "Destination (" + first.GetDestination().GetX() + ", " + first.GetDestination().GetY() + "):\n";
+
+                        for (int k = 0; k < group.Count; k++)
+                        {
+                            double oldSpeed = group[k].GetSpeed();
+
+                            if (k > 0)
+                            {
+                                double previousArrival = MinutesToArrival(group[k - 1]);
+                                double arrival = MinutesToArrival(group[k]);
+
+                                if (arrival - previousArrival < separationMinutes)
+                                {
+                                    // New speed that makes it arrive exactly separationMinutes after the previous one
+                                    double distance = group[k].GetCurrentPosition().DistanceTo(group[k].GetDestination());
+                                    double newArrival = previousArrival + separationMinutes;
+                                    group[k].SetSpeed(distance / newArrival * 60);
+                                    changed = true;
+                                }
+                            }
+
+                            arrivalReport += "  " + (k + 1) + ". " + group[k].GetId()
+                                + "   arrives in " + MinutesToArrival(group[k]).ToString("F1") + " min";
+
+                            if (group[k].GetSpeed() != oldSpeed)
+                            {
+                                arrivalReport += "   (speed " + oldSpeed.ToString("F0") + " -> " + group[k].GetSpeed().ToString("F0") + " km/h)";
+                            }
+                            arrivalReport += "\n";
+                        }
+                        arrivalReport += "\n";
+                    }
+                }
+            }
+
+            if (arrivalReport == "")
+            {
+                arrivalReport = "There are no flights going to the same destination.\n";
+            }
+
+            return changed;
+        }
+
+        // Returns the landing order written by the last call to SequenceArrivals.
+        public string GetArrivalReport()
+        {
+            return arrivalReport;
         }
     }
 }
