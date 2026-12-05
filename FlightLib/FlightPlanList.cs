@@ -64,7 +64,8 @@ namespace FlightLib
                     p.GetCurrentPosition().GetY(),
                     p.GetDestination().GetX(),
                     p.GetDestination().GetY(),
-                    p.GetSpeed());
+                    p.GetSpeed(),
+                    p.GetLevel());
 
                 copy.AddFlight(nuevo);
             }
@@ -130,7 +131,8 @@ namespace FlightLib
             }
         }
 
-        // Loads flights from filePath and replaces the list only if the whole file is valid.
+        // Loads flights from filePath (8 fields per line: ID Airline Xstart Ystart Xend Yend Speed Level)
+        // and replaces the list only if the whole file is valid.
         // Returns 0 if loaded, -1 if missing, -2 if empty, -3 for invalid data or -4 for duplicate IDs.
         public int LoadFlights(string filePath)
         {
@@ -151,7 +153,7 @@ namespace FlightLib
                 {
                     string[] fields = linea.Split();
 
-                    if (fields.Length != 7)
+                    if (fields.Length != 8)
                     {
                         result = -3;
                     }
@@ -165,9 +167,10 @@ namespace FlightLib
                                 Convert.ToDouble(fields[3]),
                                 Convert.ToDouble(fields[4]),
                                 Convert.ToDouble(fields[5]),
-                                Convert.ToDouble(fields[6]));
+                                Convert.ToDouble(fields[6]),
+                                Convert.ToInt32(fields[7]));
 
-                            if (p.GetSpeed() <= 0)
+                            if (p.GetSpeed() <= 0 || p.GetLevel() <= 0)
                             {
                                 result = -3;
                             }
@@ -285,14 +288,15 @@ namespace FlightLib
             {
                 FlightPlan p = flightPlans[i];
 
-                w.WriteLine("{0} {1} {2} {3} {4} {5} {6}",
+                w.WriteLine("{0} {1} {2} {3} {4} {5} {6} {7}",
                 p.GetId(),
                 p.GetAirline(),
                 p.GetCurrentPosition().GetX(),
                 p.GetCurrentPosition().GetY(),
                 p.GetDestination().GetX(),
                 p.GetDestination().GetY(),
-                p.GetSpeed());
+                p.GetSpeed(),
+                p.GetLevel());
             }
             w.Close();
         }

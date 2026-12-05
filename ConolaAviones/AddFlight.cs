@@ -39,6 +39,7 @@ namespace AirTrafficSimForms
                 double x2 = Convert.ToDouble(X2Box.Text);
                 double y2 = Convert.ToDouble(Y2Box.Text);
                 double speed = Convert.ToDouble(SpeedBox.Text);
+                int level = Convert.ToInt32(LevelBox.Text);
 
                 // The flight file uses spaces to separate fields.
                 if (id == "" || company == "" || id.Contains(" ") || company.Contains(" "))
@@ -52,6 +53,11 @@ namespace AirTrafficSimForms
                     MessageBox.Show("The speed must be greater than 0.");
                     return;
                 }
+                if (level <= 0)
+                {
+                    MessageBox.Show("The level must be greater than 0.");
+                    return;
+                }
                 for (int i = 0; i < flightPlans.GetFlightCount(); i++)
                 {
                     if (flightPlans.GetFlightPlan(i).GetId() == id)
@@ -61,7 +67,7 @@ namespace AirTrafficSimForms
                     }
                 }
 
-                FlightPlan newFlight = new FlightPlan(id, company, x1, y1, x2, y2, speed);
+                FlightPlan newFlight = new FlightPlan(id, company, x1, y1, x2, y2, speed, level);
                 flightPlans.AddFlight(newFlight);
                 MessageBox.Show("Flight added successfully");
                 IDBox.Clear();
@@ -71,6 +77,7 @@ namespace AirTrafficSimForms
                 X2Box.Clear();
                 Y2Box.Clear();
                 SpeedBox.Clear();
+                LevelBox.Clear();
             }
             catch (Exception)
             {
@@ -91,6 +98,7 @@ namespace AirTrafficSimForms
             Y2Box.Text = "70";
 
             SpeedBox.Text = "600";
+            LevelBox.Text = "300";
         }
 
         // Closes the form (sender and e are unused).

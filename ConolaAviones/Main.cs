@@ -53,7 +53,7 @@ namespace AirTrafficSimForms
                     }
                     else if (result == -3)
                     {
-                        MessageBox.Show("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed\n(speed must be greater than 0).\nNo flights have been loaded.");
+                        MessageBox.Show("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed Level\n(speed and level must be greater than 0).\nNo flights have been loaded.");
                     }
                     else
                     {

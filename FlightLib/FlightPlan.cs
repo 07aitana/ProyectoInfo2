@@ -14,10 +14,11 @@ namespace FlightLib
         Position finalPosition;
         Position initialPosition;
         double velocity;
+        int level; // nivel de vuelo, por ejemplo 300 = FL300
 
         // Creates a flight with its id, company and speed in km/h.
         // startX and startY give the start. destinationX and destinationY give the end.
-        public FlightPlan(string id, string company, double startX, double startY, double destinationX, double destinationY, double speed)
+        public FlightPlan(string id, string company, double startX, double startY, double destinationX, double destinationY, double speed, int level)
         {
             this.id = id;
             this.company = company;
@@ -25,6 +26,7 @@ namespace FlightLib
             this.finalPosition = new Position(destinationX, destinationY);
             this.initialPosition = new Position(startX, startY);
             this.velocity = speed;
+            this.level = level;
         }
 
         // Returns the flight ID.
@@ -85,6 +87,17 @@ namespace FlightLib
         public string GetAirline()
         {
             return this.company;
+        }
+
+        // Returns the flight level.
+        public int GetLevel()
+        {
+            return this.level;
+        }
+        // Changes the flight level to level.
+        public void SetLevel(int level)
+        {
+            this.level = level;
         }
 
         // Moves the flight for elapsedMinutes, stopping at its destination.
