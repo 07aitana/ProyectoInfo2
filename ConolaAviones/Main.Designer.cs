@@ -278,11 +278,13 @@
             this.SpeedChangesBtn.BackColor = System.Drawing.Color.White;
             this.SpeedChangesBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SpeedChangesBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.SpeedChangesBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.SpeedChangesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SpeedChangesBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.SpeedChangesBtn.ForeColor = System.Drawing.Color.MidnightBlue;
             this.SpeedChangesBtn.Location = new System.Drawing.Point(504, 250);
             this.SpeedChangesBtn.Name = "SpeedChangesBtn";
+            this.SpeedChangesBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.SpeedChangesBtn.Size = new System.Drawing.Size(212, 80);
             this.SpeedChangesBtn.TabIndex = 17;
             this.SpeedChangesBtn.Text = "Speed Changes";
@@ -292,14 +294,16 @@
             // 
             // label9
             // 
-            this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.Color.White;
+            this.label9.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label9.ForeColor = System.Drawing.Color.Gray;
-            this.label9.Location = new System.Drawing.Point(531, 296);
+            this.label9.Location = new System.Drawing.Point(506, 296);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(150, 23);
+            this.label9.Size = new System.Drawing.Size(208, 25);
             this.label9.TabIndex = 18;
             this.label9.Text = "Recorded changes";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label9.Click += new System.EventHandler(this.SpeedChangesBtn_Click);
             // 
             // MainForm
             // 

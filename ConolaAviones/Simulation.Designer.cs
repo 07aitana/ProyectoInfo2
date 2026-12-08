@@ -37,6 +37,7 @@
             this.btnData = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnUndo = new System.Windows.Forms.Button();
+            this.btnHold = new System.Windows.Forms.Button();
             this.btnRestart = new System.Windows.Forms.Button();
             this.ChangeVelocityBtn = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
@@ -60,7 +61,7 @@
             this.panelAirspace.BackColor = System.Drawing.Color.White;
             this.panelAirspace.Location = new System.Drawing.Point(20, 80);
             this.panelAirspace.Name = "panelAirspace";
-            this.panelAirspace.Size = new System.Drawing.Size(600, 618);
+            this.panelAirspace.Size = new System.Drawing.Size(600, 688);
             this.panelAirspace.TabIndex = 0;
             this.panelAirspace.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAirspace_Paint);
             this.panelAirspace.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelAirspace_MouseClick);
@@ -139,6 +140,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.btnHold);
             this.groupBox1.Controls.Add(this.btnUndo);
             this.groupBox1.Controls.Add(this.btnRestart);
             this.groupBox1.Controls.Add(this.ChangeVelocityBtn);
@@ -149,7 +151,7 @@
             this.groupBox1.ForeColor = System.Drawing.Color.MidnightBlue;
             this.groupBox1.Location = new System.Drawing.Point(640, 80);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(220, 315);
+            this.groupBox1.Size = new System.Drawing.Size(220, 361);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Simulation";
@@ -205,6 +207,23 @@
             this.ChangeVelocityBtn.UseVisualStyleBackColor = false;
             this.ChangeVelocityBtn.Click += new System.EventHandler(this.ChangeVelocityBtn_Click);
             // 
+            // btnHold
+            // 
+            this.btnHold.BackColor = System.Drawing.Color.White;
+            this.btnHold.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHold.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.btnHold.FlatAppearance.MouseOverBackColor = System.Drawing.Color.AliceBlue;
+            this.btnHold.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHold.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnHold.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.btnHold.Location = new System.Drawing.Point(15, 308);
+            this.btnHold.Name = "btnHold";
+            this.btnHold.Size = new System.Drawing.Size(190, 38);
+            this.btnHold.TabIndex = 6;
+            this.btnHold.Text = "Hold flight";
+            this.btnHold.UseVisualStyleBackColor = false;
+            this.btnHold.Click += new System.EventHandler(this.btnHold_Click);
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.btnSave);
@@ -212,7 +231,7 @@
             this.groupBox2.Controls.Add(this.btnData);
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox2.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.groupBox2.Location = new System.Drawing.Point(640, 410);
+            this.groupBox2.Location = new System.Drawing.Point(640, 453);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(220, 177);
             this.groupBox2.TabIndex = 5;
@@ -283,7 +302,7 @@
             this.btnArrivalSequence.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnArrivalSequence.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnArrivalSequence.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.btnArrivalSequence.Location = new System.Drawing.Point(15, 100);
+            this.btnArrivalSequence.Location = new System.Drawing.Point(15, 72);
             this.btnArrivalSequence.Name = "btnArrivalSequence";
             this.btnArrivalSequence.Size = new System.Drawing.Size(190, 38);
             this.btnArrivalSequence.TabIndex = 7;
@@ -295,7 +314,7 @@
             // 
             this.labelSeparation.AutoSize = true;
             this.labelSeparation.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.labelSeparation.Location = new System.Drawing.Point(15, 30);
+            this.labelSeparation.Location = new System.Drawing.Point(15, 33);
             this.labelSeparation.Name = "labelSeparation";
             this.labelSeparation.Size = new System.Drawing.Size(130, 23);
             this.labelSeparation.TabIndex = 8;
@@ -305,9 +324,9 @@
             // 
             this.txtSeparation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSeparation.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtSeparation.Location = new System.Drawing.Point(15, 58);
+            this.txtSeparation.Location = new System.Drawing.Point(150, 30);
             this.txtSeparation.Name = "txtSeparation";
-            this.txtSeparation.Size = new System.Drawing.Size(190, 30);
+            this.txtSeparation.Size = new System.Drawing.Size(55, 30);
             this.txtSeparation.TabIndex = 9;
             // 
             // groupBox3
@@ -317,9 +336,9 @@
             this.groupBox3.Controls.Add(this.btnArrivalSequence);
             this.groupBox3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox3.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.groupBox3.Location = new System.Drawing.Point(640, 600);
+            this.groupBox3.Location = new System.Drawing.Point(640, 642);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(220, 150);
+            this.groupBox3.Size = new System.Drawing.Size(220, 126);
             this.groupBox3.TabIndex = 7;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Arrivals";
@@ -329,7 +348,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.ClientSize = new System.Drawing.Size(880, 765);
+            this.ClientSize = new System.Drawing.Size(880, 788);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
@@ -364,6 +383,7 @@
         private System.Windows.Forms.Button ChangeVelocityBtn;
         private System.Windows.Forms.Button btnRestart;
         private System.Windows.Forms.Button btnUndo;
+        private System.Windows.Forms.Button btnHold;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.Panel panelHeader;

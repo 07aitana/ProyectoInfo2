@@ -152,7 +152,9 @@ namespace AirTrafficSimForms
         // Opens the form for adding a restricted zone by hand (sender and e are unused).
         private void AddZoneBtn_Click(object sender, EventArgs e)
         {
-            // TODO (Emma): open AddZoneForm, give it the zones and show it.
+            AddZoneForm addZoneForm = new AddZoneForm();
+            addZoneForm.SetZones(zones);
+            addZoneForm.ShowDialog();
         }
 
         private void SpeedChangesBtn_Click(object sender, EventArgs e)

@@ -66,6 +66,12 @@
     <Compile Include="AddZone.Designer.cs">
       <DependentUpon>AddZone.cs</DependentUpon>
     </Compile>
+    <Compile Include="Hold.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Hold.Designer.cs">
+      <DependentUpon>Hold.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -127,6 +133,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddZone.resx">
       <DependentUpon>AddZone.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Hold.resx">
+      <DependentUpon>Hold.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>

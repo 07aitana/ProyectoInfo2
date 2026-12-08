@@ -12,6 +12,8 @@ namespace FlightLib
         List<FlightPlan> flightPlans = new List<FlightPlan>();
         List<SpeedChange> speedChanges = new List<SpeedChange>();
         Stack<List<Position>> positionHistory = new Stack<List<Position>>(); // one list of positions per simulation step
+        Stack<List<int>> holdHistory = new Stack<List<int>>();
+
         string arrivalReport = ""; // landing order written by SequenceArrivals
 
         // Adds flight p, clears the undo history and returns 0.
@@ -68,6 +70,8 @@ namespace FlightLib
                     p.GetDestination().GetY(),
                     p.GetSpeed(),
                     p.GetLevel());
+
+                nuevo.SetHoldCycles(p.GetHoldCycles());
 
                 copy.AddFlight(nuevo);
             }
@@ -141,15 +145,18 @@ namespace FlightLib
                 return;
             }
 
-            // Save a copy of every flight's position as one step, so it can be undone
+            // Save a copy of every flight's position and holding as one step, so it can be undone
             List<Position> step = new List<Position>();
+            List<int> holdStep = new List<int>();
             for (int k = 0; k < flightPlans.Count; k++)
             {
                 double x = flightPlans[k].GetCurrentPosition().GetX();
                 double y = flightPlans[k].GetCurrentPosition().GetY();
                 step.Add(new Position(x, y));
+                holdStep.Add(flightPlans[k].GetHoldCycles());
             }
             positionHistory.Push(step);
+            holdHistory.Push(holdStep);                     
 
             // Move every flight (FlightPlan.Advance already does nothing if the flight has arrived)
             for (int i = 0; i < flightPlans.Count; i++)
@@ -298,6 +305,7 @@ namespace FlightLib
                 flightPlans[i].Reset();
             }
             positionHistory.Clear();
+            holdHistory.Clear();
         }
 
         // Returns true if it puts the flights back where they were before the last step.
@@ -308,11 +316,13 @@ namespace FlightLib
                 return false;
             }
 
-            // Take the last saved step and give each flight its position back
+            // Take the last saved step and hold and give each flight its position and hold back
             List<Position> step = positionHistory.Pop();
+            List<int> holds = holdHistory.Pop();
             for (int i = 0; i < flightPlans.Count; i++)
             {
                 flightPlans[i].SetCurrentPosition(step[i]);
+                flightPlans[i].SetHoldCycles(holds[i]);
             }
             return true;
         }
@@ -544,6 +554,51 @@ namespace FlightLib
         public string GetArrivalReport()
         {
             return arrivalReport;
+        }
+
+        // Simulates a copy of the flights cycle by cycle (holds included) and returns true
+        // if at some moment two flights are closer than safetyDistance (km).
+        public bool HasConflictsWhenSimulating(double safetyDistance, double cycleTime)
+        {
+            // A copy, so the real flights do not move
+            FlightPlanList test = this.Copy();
+
+            while (!test.AllFlightsHaveArrived())
+            {
+                if (test.HasCurrentConflicts(safetyDistance))
+                {
+                    return true;
+                }
+                test.Advance(cycleTime);
+            }
+
+            return false;
+        }
+
+        // Puts the flight with this id on hold for cycles cycles.
+        // Returns 0 if it went well, -1 if there is no flight with this id,
+        // -2 if the flight has already arrived and -3 if cycles is not between 1 and 10.
+        public int HoldFlight(string id, int cycles)
+        {
+            // A plane cannot wait forever (fuel), so the hold is limited to 10 cycles
+            if (cycles < 1 || cycles > 10)
+            {
+                return -3;
+            }
+
+            FlightPlan flight = FindFlightById(id);
+            if (flight == null)
+            {
+                return -1;
+            }
+
+            if (flight.HasArrived())
+            {
+                return -2;
+            }
+
+            flight.SetHoldCycles(cycles);
+            return 0;
         }
     }
 }

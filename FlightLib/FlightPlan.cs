@@ -14,7 +14,9 @@ namespace FlightLib
         Position finalPosition;
         Position initialPosition;
         double velocity;
-        int level; // nivel de vuelo, por ejemplo 300 = FL300
+        int level;
+        int holdCycles;
+
 
         // Creates a flight with its id, company and speed in km/h.
         // startX and startY give the start. destinationX and destinationY give the end.
@@ -100,6 +102,18 @@ namespace FlightLib
             this.level = level;
         }
 
+        // Returns the number of hold cycles
+        public int GetHoldCycles()
+        {
+            return this.holdCycles;
+        }
+
+        // Changes the number of hold cycles
+        public void SetHoldCycles(int holdCycles)
+        {
+            this.holdCycles = holdCycles;
+        }
+
         // Moves the flight for elapsedMinutes, stopping at its destination.
         public void Advance(double elapsedMinutes)
         {
@@ -108,6 +122,14 @@ namespace FlightLib
             {
                 return;
             }
+
+            // If the flight is holding, it waits this cycle instead of moving
+            if (holdCycles > 0)
+            {
+                holdCycles--;
+                return;
+            }
+
             double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX())
                 + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
             double coseno = (finalPosition.GetX() - currentPosition.GetX()) / hipotenusa;
@@ -309,10 +331,11 @@ namespace FlightLib
             Console.WriteLine("******************************");
         }
 
-        // Moves the flight back to its starting point.
+        // Moves the flight back to its starting point and removes any hold
         public void Reset()
         {
             this.currentPosition = new Position(this.initialPosition.GetX(), this.initialPosition.GetY());
+            this.holdCycles = 0;
         }
 
         // Returns the distance in km from this flight to plan using their current positions.

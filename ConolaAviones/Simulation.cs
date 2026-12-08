@@ -206,6 +206,21 @@ namespace AirTrafficSimForms
                         py - 10
                     );
                 }
+
+                else if (flight.GetHoldCycles() > 0)
+                {
+                    // Holding flights are orange, with the cycles they still have to wait
+                    g.FillEllipse(Brushes.Orange, px - 7, py - 7, 14, 14);
+
+                    g.DrawString(" " +
+                        flight.GetId() + " FL" + flight.GetLevel() + " (HOLD " + flight.GetHoldCycles() + ")",
+                        this.Font,
+                        Brushes.DarkOrange,
+                        px + 10,
+                        py - 10
+                    );
+                }
+
                 else
                 {
                     g.FillEllipse(
@@ -603,6 +618,29 @@ namespace AirTrafficSimForms
                 // A speed change can create a new conflict, so we check the conflicts again
                 predictedConflictsChecked = false;
                 CheckForPredictedConflicts();
+            }
+        }
+
+        // Opens the form to make a flight wait some cycles, then checks the conflicts again (sender and e are unused).
+        private void btnHold_Click(object sender, EventArgs e)
+        {
+            // Pause while the user chooses the flight
+            timer1.Stop();
+
+            HoldForm holdForm = new HoldForm();
+            holdForm.SetFlightPlans(flightPlans);
+            holdForm.ShowDialog();
+
+            panelAirspace.Invalidate();
+
+            // Simulates a copy (holds included) to tell the user if the hold solved the conflicts
+            if (flightPlans.HasConflictsWhenSimulating(SafetyDistance, CycleTime))
+            {
+                MessageBox.Show("There will still be conflicts. Try another hold, speed or level.");
+            }
+            else
+            {
+                MessageBox.Show("No conflicts are expected. Press Start to continue.");
             }
         }
     }
