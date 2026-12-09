@@ -38,6 +38,8 @@
             this.label7 = new System.Windows.Forms.Label();
             this.AddZoneBtn = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
+            this.TrainingBtn = new System.Windows.Forms.Button();
+            this.label10 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -274,21 +276,22 @@
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(760, 120);
             this.panelHeader.TabIndex = 12;
-            // 
+            //
             // companiesSubtitle
-            // 
+            //
             this.companiesSubtitle.BackColor = System.Drawing.Color.White;
             this.companiesSubtitle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.companiesSubtitle.ForeColor = System.Drawing.Color.Gray;
-            this.companiesSubtitle.Location = new System.Drawing.Point(274, 396);
+            this.companiesSubtitle.Location = new System.Drawing.Point(506, 396);
             this.companiesSubtitle.Name = "companiesSubtitle";
             this.companiesSubtitle.Size = new System.Drawing.Size(208, 25);
-            this.companiesSubtitle.TabIndex = 20;
+            this.companiesSubtitle.TabIndex = 22;
             this.companiesSubtitle.Text = "Manage airline contacts";
             this.companiesSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
+            this.companiesSubtitle.Click += new System.EventHandler(this.companiesButton_Click);
+            //
             // companiesButton
-            // 
+            //
             this.companiesButton.BackColor = System.Drawing.Color.White;
             this.companiesButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.companiesButton.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
@@ -296,11 +299,11 @@
             this.companiesButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.companiesButton.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.companiesButton.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.companiesButton.Location = new System.Drawing.Point(272, 350);
+            this.companiesButton.Location = new System.Drawing.Point(504, 350);
             this.companiesButton.Name = "companiesButton";
             this.companiesButton.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.companiesButton.Size = new System.Drawing.Size(212, 80);
-            this.companiesButton.TabIndex = 19;
+            this.companiesButton.TabIndex = 21;
             this.companiesButton.Text = "Airline Companies";
             this.companiesButton.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             this.companiesButton.UseVisualStyleBackColor = false;
@@ -311,11 +314,13 @@
             this.SpeedChangesBtn.BackColor = System.Drawing.Color.White;
             this.SpeedChangesBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SpeedChangesBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.SpeedChangesBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
             this.SpeedChangesBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SpeedChangesBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.SpeedChangesBtn.ForeColor = System.Drawing.Color.MidnightBlue;
             this.SpeedChangesBtn.Location = new System.Drawing.Point(504, 250);
             this.SpeedChangesBtn.Name = "SpeedChangesBtn";
+            this.SpeedChangesBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.SpeedChangesBtn.Size = new System.Drawing.Size(212, 80);
             this.SpeedChangesBtn.TabIndex = 17;
             this.SpeedChangesBtn.Text = "Speed Changes";
@@ -325,14 +330,48 @@
             // 
             // label9
             // 
-            this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.Color.White;
+            this.label9.Cursor = System.Windows.Forms.Cursors.Hand;
             this.label9.ForeColor = System.Drawing.Color.Gray;
-            this.label9.Location = new System.Drawing.Point(531, 296);
+            this.label9.Location = new System.Drawing.Point(506, 296);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(150, 23);
+            this.label9.Size = new System.Drawing.Size(208, 25);
             this.label9.TabIndex = 18;
             this.label9.Text = "Recorded changes";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label9.Click += new System.EventHandler(this.SpeedChangesBtn_Click);
+            // 
+            // TrainingBtn
+            // 
+            this.TrainingBtn.BackColor = System.Drawing.Color.White;
+            this.TrainingBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.TrainingBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.TrainingBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.TrainingBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.TrainingBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.TrainingBtn.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.TrainingBtn.Location = new System.Drawing.Point(272, 350);
+            this.TrainingBtn.Name = "TrainingBtn";
+            this.TrainingBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.TrainingBtn.Size = new System.Drawing.Size(212, 80);
+            this.TrainingBtn.TabIndex = 19;
+            this.TrainingBtn.Text = "Training";
+            this.TrainingBtn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.TrainingBtn.UseVisualStyleBackColor = false;
+            this.TrainingBtn.Click += new System.EventHandler(this.TrainingBtn_Click);
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.White;
+            this.label10.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label10.ForeColor = System.Drawing.Color.Gray;
+            this.label10.Location = new System.Drawing.Point(274, 396);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(208, 25);
+            this.label10.TabIndex = 20;
+            this.label10.Text = "Play as a controller";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label10.Click += new System.EventHandler(this.TrainingBtn_Click);
             // 
             // MainForm
             // 
@@ -340,6 +379,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(760, 470);
+            this.Controls.Add(this.label10);
+            this.Controls.Add(this.TrainingBtn);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.companiesSubtitle);
             this.Controls.Add(this.companiesButton);
@@ -391,6 +432,7 @@
         private System.Windows.Forms.Button companiesButton;
         private System.Windows.Forms.Button SpeedChangesBtn;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Button TrainingBtn;
+        private System.Windows.Forms.Label label10;
     }
 }
-

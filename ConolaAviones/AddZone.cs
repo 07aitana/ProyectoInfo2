@@ -11,34 +11,90 @@ using FlightLib;
 
 namespace AirTrafficSimForms
 {
+    // =====================================================================
+    // [EXTRA] Restricted zones (Emma). Not part of the compulsory V3.
+    // =====================================================================
     public partial class AddZoneForm : Form
     {
-        // TODO (Emma): attribute with the list where the new zones are added.
+        ZoneList zones;
 
-        // Sets up the form for adding a restricted zone.
         public AddZoneForm()
         {
             InitializeComponent();
         }
 
-        // TODO (Emma): SetZones method that receives the list of zones.
+        public void SetZones(ZoneList zones)
+        {
+            this.zones = zones;
+        }
 
-        // Checks the form and adds the zone if its name is new (sender and e are unused).
+        // Checks the form and adds the zone if its name is new.
         private void AddZoneBtn_Click(object sender, EventArgs e)
         {
-            // TODO (Emma)
+            try
+            {
+                string name = NameBox.Text;
+                double x = Convert.ToDouble(XBox.Text);
+                double y = Convert.ToDouble(YBox.Text);
+                double radius = Convert.ToDouble(RadiusBox.Text);
+                int minLevel = Convert.ToInt32(MinLevelBox.Text);
+                int maxLevel = Convert.ToInt32(MaxLevelBox.Text);
+
+                if (name == "" || name.Contains(" "))
+                {
+                    MessageBox.Show("The zone name cannot be empty or contain spaces.");
+                    return;
+                }
+
+                if (radius <= 0)
+                {
+                    MessageBox.Show("The radius cannot be 0 or negative");
+                    return;
+                }
+
+                if (minLevel < 0 || maxLevel > 600 || minLevel >= maxLevel)
+                {
+                    MessageBox.Show("The levels must be between 0 and 600, and the lowest smaller than the highest\n(for example from 100 to 250).");
+                    return;
+                }
+
+                Zone newZone = new Zone(name, x, y, radius, minLevel, maxLevel);
+                bool added = zones.AddZone(newZone);
+
+                if (!added)
+                {
+                    MessageBox.Show("A zone with this name already exists.");
+                    return;
+                }
+
+                MessageBox.Show("Zone added successfully");
+                NameBox.Clear();
+                XBox.Clear();
+                YBox.Clear();
+                RadiusBox.Clear();
+                MinLevelBox.Clear();
+                MaxLevelBox.Clear();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Error adding the zone. X, Y and the radius must be numbers, and the levels whole numbers.");
+            }
         }
 
-        // Fills the boxes with an example zone (sender and e are unused).
+        // Fills the boxes with an example zone
         private void AutoFillBtn_Click(object sender, EventArgs e)
         {
-            // TODO (Emma)
+            NameBox.Text = "Military_F32";
+            XBox.Text = "200";
+            YBox.Text = "250";
+            RadiusBox.Text = "25";
+            MinLevelBox.Text = "100";
+            MaxLevelBox.Text = "250";
         }
 
-        // Closes the form (sender and e are unused).
         private void CloseBtn_Click(object sender, EventArgs e)
         {
-            // TODO (Emma)
+            this.Close();
         }
     }
 }

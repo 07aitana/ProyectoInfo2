@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="SpeedChange.cs" />
+    <Compile Include="TrainingGame.cs" />
     <Compile Include="Zone.cs" />
     <Compile Include="FlightPlan.cs" />
     <Compile Include="FlightPlanList.cs" />

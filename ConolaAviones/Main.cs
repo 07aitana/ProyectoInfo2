@@ -14,7 +14,6 @@ namespace AirTrafficSimForms
     public partial class MainForm : Form
     {
         FlightPlanList flightPlans = new FlightPlanList();
-        ZoneList zones = new ZoneList();
         double cycleTime;
         double safetyDistance;
         bool settingsLoaded;
@@ -97,7 +96,7 @@ namespace AirTrafficSimForms
 
             SimulationForm simulationForm = new SimulationForm();
             simulationForm.ConfigureSimulation(flightPlans, cycleTime, safetyDistance);
-            simulationForm.SetZones(zones);
+            simulationForm.SetZones(zones); // [EXTRA zones]
             simulationForm.ShowDialog();
         }
 
@@ -109,7 +108,25 @@ namespace AirTrafficSimForms
             addFlightForm.ShowDialog();
         }
 
-        // Lets the user choose a restricted zones file and shows whether it loaded (sender and e are unused).
+        // [V3] Opens the list of speed changes (sender and e are unused).
+        private void SpeedChangesBtn_Click(object sender, EventArgs e)
+        {
+            SpeedChangesForm changesForm = new SpeedChangesForm();
+
+            changesForm.SetSpeedChanges(flightPlans.GetSpeedChanges());
+
+            changesForm.ShowDialog();
+        }
+
+
+        // #####################################################################################
+        // #  [EXTRA] FUNCTIONALITIES THAT ARE NOT PART OF THE COMPULSORY V3 (Emma)            #
+        // #  Restricted zones and training mode. You can ignore them in a V3 exam.            #
+        // #####################################################################################
+
+        ZoneList zones = new ZoneList();
+
+        // [EXTRA zones] Lets the user choose a restricted zones file and shows whether it loaded (sender and e are unused).
         private void LoadZonesBtn_Click(object sender, EventArgs e)
         {
             openFileDialog1.Filter = "Text files (*.txt)|*.txt";
@@ -135,7 +152,7 @@ namespace AirTrafficSimForms
                     }
                     else if (result == -3)
                     {
-                        MessageBox.Show("The file has a wrong line. Each line must be:\nName X Y Radius\n(radius must be greater than 0).\nNo zones have been loaded.");
+                        MessageBox.Show("The file has a wrong line. Each line must be:\nName X Y Radius MinLevel MaxLevel\n(radius greater than 0 and MinLevel smaller than MaxLevel).\nNo zones have been loaded.");
                     }
                     else
                     {
@@ -149,19 +166,20 @@ namespace AirTrafficSimForms
             }
         }
 
-        // Opens the form for adding a restricted zone by hand (sender and e are unused).
+        // [EXTRA zones] Opens the form for adding a restricted zone by hand (sender and e are unused).
         private void AddZoneBtn_Click(object sender, EventArgs e)
         {
-            // TODO (Emma): open AddZoneForm, give it the zones and show it.
+            AddZoneForm addZoneForm = new AddZoneForm();
+            addZoneForm.SetZones(zones);
+            addZoneForm.ShowDialog();
         }
 
-        private void SpeedChangesBtn_Click(object sender, EventArgs e)
+        // [EXTRA training] Opens the training mode, where the user plays as a controller (sender and e are unused).
+        private void TrainingBtn_Click(object sender, EventArgs e)
         {
-            SpeedChangesForm changesForm = new SpeedChangesForm();
-
-            changesForm.SetSpeedChanges(flightPlans.GetSpeedChanges());
-
-            changesForm.ShowDialog();
+            TrainingForm trainingForm = new TrainingForm();
+            trainingForm.SetZones(zones);
+            trainingForm.ShowDialog();
         }
 
         private void companiesButton_Click(object sender, EventArgs e)

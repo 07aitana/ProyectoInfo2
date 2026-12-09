@@ -14,7 +14,7 @@ namespace FlightLib
         Position finalPosition;
         Position initialPosition;
         double velocity;
-        int level; // nivel de vuelo, por ejemplo 300 = FL300
+        int level;
 
         // Creates a flight with its id, company and speed in km/h.
         // startX and startY give the start. destinationX and destinationY give the end.
@@ -108,6 +108,13 @@ namespace FlightLib
             {
                 return;
             }
+
+            // [EXTRA hold]
+            if (WaitIfHolding())
+            {
+                return;
+            }
+
             double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX())
                 + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
             double coseno = (finalPosition.GetX() - currentPosition.GetX()) / hipotenusa;
@@ -135,12 +142,17 @@ namespace FlightLib
             return result;
         }
 
-
         // Returns true if flight b is closer than safetyDistance (km) right now
         // and both flights are at the same flight level.
+        // [V3 change] A flight that has arrived has landed, so it cannot be in conflict.
         public bool IsInConflictWith(FlightPlan b, double safetyDistance)
         {
             bool conflicto = false;
+
+            if (this.HasArrived() || b.HasArrived())
+            {
+                return false;
+            }
 
             if (this.GetLevel() == b.GetLevel())
             {
@@ -153,10 +165,15 @@ namespace FlightLib
             return conflicto;
         }
 
-
         // Returns true if flight b will come closer than safetyDistance (km) at current speeds.
+        // [V3 change] Only until the first of the two flights arrives.
         public bool WillConflictWith(FlightPlan b, double safetyDistance)
         {
+            // [V3 change] A flight that has already landed cannot be in conflict
+            if (this.HasArrived() || b.HasArrived())
+            {
+                return false;
+            }
 
             if (this.GetLevel() != b.GetLevel())
             {
@@ -226,71 +243,7 @@ namespace FlightLib
             if (minimumDistance < safetyDistance)
                 return true;
 
-            // After one plane lands, check how close the other comes to it.
-            if (t1 < t2)
-            {
-                double xParado = finalPosition.GetX();
-                double yParado = finalPosition.GetY();
-
-                double xMovil = x2 + vx2 * t1;
-                double yMovil = y2 + vy2 * t1;
-
-                double rx = xParado - xMovil;
-                double ry = yParado - yMovil;
-
-                double v2 = vx2 * vx2 + vy2 * vy2;
-                double t = 0;
-
-                if (v2 > 0)
-                    t = (rx * vx2 + ry * vy2) / v2;
-
-                if (t < 0)
-                    t = 0;
-
-                if (t > t2 - t1)
-                    t = t2 - t1;
-
-                double distancia = Math.Sqrt(
-                    (rx - vx2 * t) * (rx - vx2 * t) +
-                    (ry - vy2 * t) * (ry - vy2 * t));
-
-                if (distancia < safetyDistance)
-                    return true;
-            }
-            else if (t2 < t1)
-            {
-                double xParado = b.finalPosition.GetX();
-                double yParado = b.finalPosition.GetY();
-
-                double xMovil = x1 + vx1 * t2;
-                double yMovil = y1 + vy1 * t2;
-
-                double rx = xMovil - xParado;
-                double ry = yMovil - yParado;
-
-                double v1 = vx1 * vx1 + vy1 * vy1;
-                double t = 0;
-
-                if (v1 > 0)
-                    t = -(rx * vx1 + ry * vy1) / v1;
-
-                if (t < 0)
-                    t = 0;
-
-                if (t > t1 - t2)
-                    t = t1 - t2;
-
-                double distancia = Math.Sqrt(
-                    (rx + vx1 * t) * (rx + vx1 * t) +
-                    (ry + vy1 * t) * (ry + vy1 * t));
-
-                if (distancia < safetyDistance)
-                    return true;
-            }
-
-            if (finalPosition.DistanceTo(b.finalPosition) < safetyDistance)
-                return true;
-
+            // [V3 change] After the first plane lands there can be no conflict
             return false;
         }
 
@@ -309,16 +262,44 @@ namespace FlightLib
             Console.WriteLine("******************************");
         }
 
-        // Moves the flight back to its starting point.
+        // Moves the flight back to its starting point and removes any hold.
         public void Reset()
         {
             this.currentPosition = new Position(this.initialPosition.GetX(), this.initialPosition.GetY());
+            this.holdCycles = 0; // [EXTRA hold]
         }
 
         // Returns the distance in km from this flight to plan using their current positions.
         public double DistanceTo(FlightPlan plan)
         {
             return this.currentPosition.DistanceTo(plan.currentPosition);
+        }
+
+        // #####################################################################################
+        // #  [EXTRA] Hold (Emma). Not part of the compulsory V3: you can ignore it in a V3 exam. #
+        // #####################################################################################
+
+        int holdCycles;
+
+        public int GetHoldCycles()
+        {
+            return this.holdCycles;
+        }
+
+        public void SetHoldCycles(int holdCycles)
+        {
+            this.holdCycles = holdCycles;
+        }
+
+        // If the flight is holding, uses one cycle of the hold and returns true.
+        private bool WaitIfHolding()
+        {
+            if (holdCycles > 0)
+            {
+                holdCycles--;
+                return true;
+            }
+            return false;
         }
     }
 }

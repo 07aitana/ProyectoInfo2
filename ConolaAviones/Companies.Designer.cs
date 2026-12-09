@@ -35,9 +35,9 @@
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.companiesGrid)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // panelHeader
-            // 
+            //
             this.panelHeader.BackColor = System.Drawing.Color.MidnightBlue;
             this.panelHeader.Controls.Add(this.labelTitle);
             this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -45,9 +45,9 @@
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(720, 90);
             this.panelHeader.TabIndex = 0;
-            // 
+            //
             // labelTitle
-            // 
+            //
             this.labelTitle.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.labelTitle.ForeColor = System.Drawing.Color.White;
@@ -57,9 +57,9 @@
             this.labelTitle.TabIndex = 0;
             this.labelTitle.Text = "Airline Companies Management";
             this.labelTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
+            //
             // companiesGrid
-            // 
+            //
             this.companiesGrid.AllowUserToAddRows = false;
             this.companiesGrid.AllowUserToDeleteRows = false;
             this.companiesGrid.AllowUserToResizeRows = false;
@@ -101,9 +101,9 @@
             this.companiesGrid.Size = new System.Drawing.Size(640, 280);
             this.companiesGrid.TabIndex = 0;
             this.companiesGrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.companiesGrid_CellContentClick);
-            // 
+            //
             // nameLabel
-            // 
+            //
             this.nameLabel.AutoSize = true;
             this.nameLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.nameLabel.ForeColor = System.Drawing.Color.DimGray;
@@ -112,18 +112,18 @@
             this.nameLabel.Size = new System.Drawing.Size(122, 20);
             this.nameLabel.TabIndex = 1;
             this.nameLabel.Text = "Company name:";
-            // 
+            //
             // nameBox
-            // 
+            //
             this.nameBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.nameBox.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.nameBox.Location = new System.Drawing.Point(40, 431);
             this.nameBox.Name = "nameBox";
             this.nameBox.Size = new System.Drawing.Size(220, 32);
             this.nameBox.TabIndex = 2;
-            // 
+            //
             // phoneLabel
-            // 
+            //
             this.phoneLabel.AutoSize = true;
             this.phoneLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.phoneLabel.ForeColor = System.Drawing.Color.DimGray;
@@ -132,18 +132,18 @@
             this.phoneLabel.Size = new System.Drawing.Size(85, 20);
             this.phoneLabel.TabIndex = 3;
             this.phoneLabel.Text = "Telephone:";
-            // 
+            //
             // phoneBox
-            // 
+            //
             this.phoneBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.phoneBox.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.phoneBox.Location = new System.Drawing.Point(278, 431);
             this.phoneBox.Name = "phoneBox";
             this.phoneBox.Size = new System.Drawing.Size(160, 32);
             this.phoneBox.TabIndex = 4;
-            // 
+            //
             // emailLabel
-            // 
+            //
             this.emailLabel.AutoSize = true;
             this.emailLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.emailLabel.ForeColor = System.Drawing.Color.DimGray;
@@ -152,18 +152,18 @@
             this.emailLabel.Size = new System.Drawing.Size(51, 20);
             this.emailLabel.TabIndex = 5;
             this.emailLabel.Text = "Email:";
-            // 
+            //
             // emailBox
-            // 
+            //
             this.emailBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.emailBox.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.emailBox.Location = new System.Drawing.Point(456, 431);
             this.emailBox.Name = "emailBox";
             this.emailBox.Size = new System.Drawing.Size(224, 32);
             this.emailBox.TabIndex = 6;
-            // 
+            //
             // addButton
-            // 
+            //
             this.addButton.BackColor = System.Drawing.Color.RoyalBlue;
             this.addButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.addButton.FlatAppearance.BorderSize = 0;
@@ -178,9 +178,9 @@
             this.addButton.Text = "Add company";
             this.addButton.UseVisualStyleBackColor = false;
             this.addButton.Click += new System.EventHandler(this.addButton_Click);
-            // 
+            //
             // deleteButton
-            // 
+            //
             this.deleteButton.BackColor = System.Drawing.Color.White;
             this.deleteButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.deleteButton.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
@@ -195,9 +195,9 @@
             this.deleteButton.Text = "Delete company";
             this.deleteButton.UseVisualStyleBackColor = false;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
-            // 
+            //
             // closeButton
-            // 
+            //
             this.closeButton.BackColor = System.Drawing.Color.White;
             this.closeButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.closeButton.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
@@ -212,9 +212,9 @@
             this.closeButton.Text = "Close";
             this.closeButton.UseVisualStyleBackColor = false;
             this.closeButton.Click += new System.EventHandler(this.closeButton_Click);
-            // 
+            //
             // Companies
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
