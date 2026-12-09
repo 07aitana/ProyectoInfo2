@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using FlightLib;
 using System.Drawing.Drawing2D;
+using System.Data.SQLite;
+using UserDatabase;
 
 namespace AirTrafficSimForms
 {
@@ -23,6 +25,8 @@ namespace AirTrafficSimForms
         TrainingGame game;
         ZoneList zones = new ZoneList();
         string scenarioPath;
+        private string username;
+        private bool scoreSaved;
         double minX;
         double maxX;
         double minY;
@@ -94,6 +98,12 @@ namespace AirTrafficSimForms
         public void SetZones(ZoneList zones)
         {
             this.zones = zones;
+        }
+
+        // Stores the player name passed from the main menu.
+        public void SetUsername(string username)
+        {
+            this.username = username;
         }
 
         // Lets the user choose a scenario file and prepares a new game (sender and e are unused).
@@ -360,6 +370,7 @@ namespace AirTrafficSimForms
             if (game.IsOver())
             {
                 timer1.Stop();
+                scoreSaved = TrySaveScore(game.GetScore());
                 if (game.GetCrash() != "")
                 {
                     // First the explosion; the game over message comes when it finishes
@@ -425,7 +436,33 @@ namespace AirTrafficSimForms
             g.DrawString("CRASH!", bigFont, Brushes.Red, tx, ty);
         }
 
-        // Tells the player the final score.
+        // AI assistance (Codex): connected the completed game to the saved scores and ranking.
+        // Saves the final points for the player and reports whether the write succeeded.
+        private bool TrySaveScore(int points)
+        {
+            GestionUsuarios db = new GestionUsuarios();
+
+            try
+            {
+                if (!db.OpenConnection())
+                    return false;
+
+                try
+                {
+                    return db.SaveScore(username, points);
+                }
+                finally
+                {
+                    db.CloseConnection();
+                }
+            }
+            catch (SQLiteException)
+            {
+                return false;
+            }
+        }
+
+        // Shows the final score, opens the ranking and restarts if the player requested it.
         private void EndGame()
         {
             string title;
@@ -462,17 +499,23 @@ namespace AirTrafficSimForms
                 + "\u270E   Orders given: " + game.GetOrdersGiven() + "\n"
                 + "\u26A0   Alarms: " + game.GetAlarms();
 
-            // TODO: save the score in the ranking when SaveScore is available (AVIS 4)
+            if (!scoreSaved)
+                summary += "\n\nYour score could not be saved.";
 
-            GameMessageForm message = new GameMessageForm();
-            message.SetMessage(title, subtitle, summary, "Score: " + game.GetScore(), color, "Close", true);
-            if (message.ShowDialog() == DialogResult.Retry)
+            DialogResult result;
+            using (GameMessageForm message = new GameMessageForm())
             {
-                if (NewGame(scenarioPath))
-                {
-                    timer1.Start();
-                }
+                message.SetMessage(title, subtitle, summary, "Score: " + game.GetScore(), color, "Ranking", true);
+                result = message.ShowDialog(this);
             }
+
+            using (Ranking ranking = new Ranking())
+            {
+                ranking.ShowDialog(this);
+            }
+
+            if (result == DialogResult.Retry && NewGame(scenarioPath))
+                timer1.Start();
         }
 
         // Draws the radar screen with the zones, routes, planes and the explosion (sender is unused).

@@ -68,6 +68,7 @@ namespace AirTrafficSimForms
 
                 this.Hide();
                 MainForm main = new MainForm();
+                main.SetUsername(username);
                 main.ShowDialog();
                 this.Close();
             }

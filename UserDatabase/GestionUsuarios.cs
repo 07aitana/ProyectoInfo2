@@ -38,6 +38,77 @@ namespace UserDatabase
             cnx.Close();
         }
 
+        // AI assistance (Codex): proposed the scores table and the save and ranking queries.
+        // Creates the scores table if it does not exist. Requires an open connection.
+        private void EnsureScoresTable()
+        {
+            string sql = "CREATE TABLE IF NOT EXISTS scores ("
+                + "username TEXT NOT NULL, "
+                + "points INTEGER NOT NULL, "
+                + "date TEXT NOT NULL)";
+
+            using (SQLiteCommand command = new SQLiteCommand(sql, cnx))
+            {
+                command.ExecuteNonQuery();
+            }
+        }
+
+        // Saves one game result. Returns true if the score was saved.
+        public bool SaveScore(string username, int points)
+        {
+            if (string.IsNullOrWhiteSpace(username))
+                return false;
+
+            try
+            {
+                EnsureScoresTable();
+
+                string sql = "INSERT INTO scores (username, points, date) "
+                    + "VALUES (@username, @points, datetime('now', 'localtime'))";
+
+                using (SQLiteCommand command = new SQLiteCommand(sql, cnx))
+                {
+                    command.Parameters.AddWithValue("@username", username);
+                    command.Parameters.AddWithValue("@points", points);
+                    return command.ExecuteNonQuery() == 1;
+                }
+            }
+            catch (SQLiteException)
+            {
+                return false;
+            }
+        }
+
+        // Returns the ten highest scores, or null if the database query fails.
+        public DataTable GetRanking()
+        {
+            try
+            {
+                EnsureScoresTable();
+
+                string sql = "SELECT username, points, date FROM scores "
+                    + "ORDER BY points DESC, rowid ASC LIMIT 10";
+
+                DataTable ranking = new DataTable();
+
+                using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(sql, cnx))
+                {
+                    adapter.Fill(ranking);
+                }
+
+                return ranking;
+            }
+            catch (SQLiteException)
+            {
+                return null;
+            }
+        }
+
+
+
+
+
+
         // Returns true if username is already in the database.
         public bool UserExists(string username)
         {

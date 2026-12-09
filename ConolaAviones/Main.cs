@@ -17,11 +17,18 @@ namespace AirTrafficSimForms
         double cycleTime;
         double safetyDistance;
         bool settingsLoaded;
+        private string username;
 
         // Sets up the main menu.
         public MainForm()
         {
             InitializeComponent();
+        }
+
+        // Stores the name of the user who logged in.
+        public void SetUsername(string username)
+        {
+            this.username = username;
         }
 
         // Lets the user choose a flight file and shows whether it loaded (sender and e are unused).
@@ -179,6 +186,7 @@ namespace AirTrafficSimForms
         {
             TrainingForm trainingForm = new TrainingForm();
             trainingForm.SetZones(zones);
+            trainingForm.SetUsername(username);
             trainingForm.ShowDialog();
         }
 
