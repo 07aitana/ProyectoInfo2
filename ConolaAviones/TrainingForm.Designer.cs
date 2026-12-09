@@ -397,6 +397,7 @@
             this.groupGame.ResumeLayout(false);
             this.groupScore.ResumeLayout(false);
             this.panelHeader.ResumeLayout(false);
+            this.Deactivate += new System.EventHandler(this.TrainingForm_Deactivate);
             this.ResumeLayout(false);
 
         }

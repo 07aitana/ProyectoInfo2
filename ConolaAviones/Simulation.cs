@@ -30,6 +30,7 @@ namespace AirTrafficSimForms
         public void ConfigureSimulation(FlightPlanList flightPlans, double cycleTime, double safetyDistance)
         {
             this.flightPlans = flightPlans;
+            originalFlights = flightPlans.Copy(); // [EXTRA full restart]
             this.CycleTime = cycleTime;
             this.SafetyDistance = safetyDistance;
 
@@ -124,6 +125,7 @@ namespace AirTrafficSimForms
             double scaleY = height / (maxY - minY);
             double scale = Math.Min(scaleX, scaleY);
             DrawZones(g, margin, scale); // [EXTRA zones]
+            DrawAirports(g, margin, scale); // [EXTRA sequencer]
 
             // Each circle has half the safety distance as its radius.
             int radius = Convert.ToInt32(SafetyDistance / 2 * scale);
@@ -190,13 +192,7 @@ namespace AirTrafficSimForms
                 {
                     DrawPlane(g, Brushes.Green, px, py, pxInicial, pyInicial, pxFinal, pyFinal); // [EXTRA smooth drawing]
 
-                    g.DrawString(" "+
-                        flight.GetId() + " FL" + flight.GetLevel() + " (ARRIVED)",
-                        this.Font,
-                        Brushes.Green,
-                        px + 10,
-                        py - 10
-                    );
+                    DrawLabel(g, flight.GetId() + " FL" + flight.GetLevel() + " (ARRIVED)", Brushes.Green, px, py); // [EXTRA readable labels]
                 }
 
                 else if (flight.GetHoldCycles() > 0)
@@ -204,27 +200,17 @@ namespace AirTrafficSimForms
                     // [EXTRA hold]
                     DrawPlane(g, Brushes.DarkOrange, px, py, pxInicial, pyInicial, pxFinal, pyFinal);
 
-                    g.DrawString(" " +
-                        flight.GetId() + " FL" + flight.GetLevel() + " (HOLD " + flight.GetHoldCycles() + ")",
-                        this.Font,
-                        Brushes.DarkOrange,
-                        px + 10,
-                        py - 10
-                    );
+                    DrawLabel(g, flight.GetId() + " FL" + flight.GetLevel() + " (HOLD " + flight.GetHoldCycles() + ")", Brushes.DarkOrange, px, py); // [EXTRA readable labels]
                 }
 
                 else
                 {
                     DrawPlane(g, Brushes.Blue, px, py, pxInicial, pyInicial, pxFinal, pyFinal); // [EXTRA smooth drawing]
 
-                    g.DrawString(" "+
-                        flight.GetId() + " FL" + flight.GetLevel(),
-                        this.Font,
-                        Brushes.Blue,
-                        px + 10,
-                        py - 10
-                    );
+                    DrawLabel(g, flight.GetId() + " FL" + flight.GetLevel(), Brushes.Blue, px, py); // [EXTRA readable labels]
                 }
+
+                DrawLandingOrder(g, flight, px, py); // [EXTRA sequencer]
             }
         }
 
@@ -249,6 +235,7 @@ namespace AirTrafficSimForms
             CheckForPredictedConflicts();
 
             timer1.Interval = 1000 / framesPerCycle; // [EXTRA smooth drawing]
+            frame = framesPerCycle; // [EXTRA smooth drawing] continue from where the planes are now
             timer1.Start();
         }
 
@@ -261,10 +248,10 @@ namespace AirTrafficSimForms
 
                 if (flightPlans.HasPredictedConflicts(SafetyDistance))
                 {
-                    DialogResult answer = MessageBox.Show(
-                        "The flights will be in conflict. Do you want to solve it?",
-                        "Conflict detected",
-                        MessageBoxButtons.YesNo);
+                    DialogResult answer = new GameMessageForm().ShowQuestion("\u26A0  CONFLICT DETECTED",
+                        "If nothing changes, some flights will come closer than the safety distance.\n\n"
+                        + "Do you want to see the recommended changes of speed and level?",
+                        "Solve it", "Not now");
 
                     if (answer == DialogResult.Yes)
                     {
@@ -300,7 +287,7 @@ namespace AirTrafficSimForms
             if (flightPlans.AllFlightsHaveArrived())
             {
                 timer1.Stop();
-                MessageBox.Show("The simulation has finished");
+                new GameMessageForm().ShowInfo("\u2708  SIMULATION FINISHED", "All the flights have arrived at their destination.");
             }
         }
 
@@ -356,11 +343,11 @@ namespace AirTrafficSimForms
         {
             if (flightPlans.HasPredictedConflicts(SafetyDistance))
             {
-                MessageBox.Show("The flights WILL be in conflict.");
+                new GameMessageForm().ShowWarning("CONFLICT", "The flights WILL be in conflict if nothing changes.");
             }
             else
             {
-                MessageBox.Show("The flights will NOT be in conflict.");
+                new GameMessageForm().ShowSuccess("The flights will NOT be in conflict.");
             }
         }
 
@@ -385,7 +372,7 @@ namespace AirTrafficSimForms
 
             if (proposedFlights.TryResolveConflicts(SafetyDistance))
             {
-                string message = "Recommended changes:\n\n";
+                string message = "";
 
                 for (int a = 0; a < flightPlans.GetFlightCount(); a++)
                 {
@@ -394,31 +381,26 @@ namespace AirTrafficSimForms
 
                     if (original.GetSpeed() != updatedFlight.GetSpeed() || original.GetLevel() != updatedFlight.GetLevel())
                     {
-                        message += "Flight: " + original.GetId() + "\n";
+                        message += "\u2708  " + original.GetId() + ":";
 
                         if (original.GetSpeed() != updatedFlight.GetSpeed())
                         {
-                            message += "Old speed: " + original.GetSpeed() + "\n";
-                            message += "New speed: " + updatedFlight.GetSpeed() + "\n";
+                            message += "   speed " + original.GetSpeed().ToString("F0") + " \u2192 " + updatedFlight.GetSpeed().ToString("F0") + " km/h";
                         }
 
                         if (original.GetLevel() != updatedFlight.GetLevel())
                         {
-                            message += "Old level: FL" + original.GetLevel() + "\n";
-                            message += "New level: FL" + updatedFlight.GetLevel() + "\n";
+                            message += "   level FL" + original.GetLevel() + " \u2192 FL" + updatedFlight.GetLevel();
                         }
 
                         message += "\n";
                     }
                 }
 
-                message += "Do you want to apply these changes?";
+                message += "\nDo you want to apply these changes?";
 
-                DialogResult answer = MessageBox.Show(
-                    message,
-                    "Speed recommendations",
-                    MessageBoxButtons.YesNo
-                );
+                DialogResult answer = new GameMessageForm().ShowQuestion("\u2708  RECOMMENDED CHANGES", message,
+                    "Apply changes", "Cancel");
 
                 if (answer == DialogResult.Yes)
                 {
@@ -426,23 +408,23 @@ namespace AirTrafficSimForms
 
                     if (!flightPlans.HasPredictedConflicts(SafetyDistance))
                     {
-                        MessageBox.Show("Speed changes applied. Conflicts solved.");
+                        new GameMessageForm().ShowSuccess("Speed changes applied. Conflicts solved.");
                     }
                     else
                     {
-                        MessageBox.Show("The conflicts still exist.");
+                        new GameMessageForm().ShowWarning("STILL IN CONFLICT", "The changes have been applied, but some conflicts still exist.");
                     }
 
                     panelAirspace.Invalidate();
                 }
                 else
                 {
-                    MessageBox.Show("Speed changes cancelled.");
+                    new GameMessageForm().ShowInfo("CANCELLED", "No speed or level has been changed.");
                 }
             }
             else
             {
-                MessageBox.Show("The conflicts could not be solved.");
+                new GameMessageForm().ShowWarning("NOT SOLVED", "The conflicts could not be solved automatically. Try changing a speed, a level or a hold by hand.");
             }
         }
 
@@ -457,9 +439,9 @@ namespace AirTrafficSimForms
 
                     timer1.Stop();
 
-                    MessageBox.Show(
-                        "WARNING: the flights are closer than the safety distance!\nThe simulation has been paused. Press Start to continue."
-                    );
+                    new GameMessageForm().ShowWarning("SEPARATION ALARM",
+                        "Two flights are closer than the safety distance!\n\n"
+                        + "The simulation has been paused. Change a speed, a level or a hold, or press Start to continue.");
                 }
             }
             else
@@ -473,6 +455,7 @@ namespace AirTrafficSimForms
         {
             timer1.Stop();
             flightPlans.Reset();
+            flightPlans.RestoreSpeedsAndLevels(originalFlights); // [EXTRA full restart]
             separationAlertShown = false;
             predictedConflictsChecked = false;
             zonesChecked = false;   // [EXTRA zones]
@@ -490,7 +473,7 @@ namespace AirTrafficSimForms
             }
             else
             {
-                MessageBox.Show("There is no step to undo");
+                new GameMessageForm().ShowInfo("UNDO", "There is no step to undo.");
             }
         }
 
@@ -507,11 +490,11 @@ namespace AirTrafficSimForms
                 try
                 {
                     flightPlans.SaveFlights(saveFileDialog1.FileName);
-                    MessageBox.Show("Flights saved successfully");
+                    new GameMessageForm().ShowSuccess("Flights saved successfully");
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Error saving the file");
+                    new GameMessageForm().ShowError("Error saving the file");
                 }
             }
         }
@@ -527,13 +510,13 @@ namespace AirTrafficSimForms
             }
             catch (Exception)
             {
-                MessageBox.Show("Please write the separation between arrivals in minutes (a number).");
+                new GameMessageForm().ShowError("Please write the separation between arrivals in minutes (a number).");
                 return;
             }
 
             if (separation <= 0)
             {
-                MessageBox.Show("The separation must be greater than 0.");
+                new GameMessageForm().ShowError("The separation must be greater than 0.");
                 return;
             }
 
@@ -544,22 +527,24 @@ namespace AirTrafficSimForms
             bool changed = proposedFlights.SequenceArrivals(separation);
             string report = proposedFlights.GetArrivalReport();
 
-            if (!changed)
+            // [EXTRA sequencer] Clear messages (Emma)
+            if (!flightPlans.HasSharedDestinations())
             {
-                MessageBox.Show(report + "No speed changes are needed.", "Arrival sequence");
+                ShowNoSharedDestinations();
                 return;
             }
 
-            DialogResult answer = MessageBox.Show(
-                report + "Do you want to apply these speed changes?",
-                "Arrival sequence",
-                MessageBoxButtons.YesNo);
+            if (!changed)
+            {
+                ShowSequenceMessage("\u2714 ARRIVALS OK", "The flights already land far enough apart",
+                    report + "No speed changes are needed.", Color.ForestGreen, false);
+                return;
+            }
 
-            if (answer == DialogResult.Yes)
+            if (ShowSequenceChanges(proposedFlights, separation) == DialogResult.Yes)
             {
                 flightPlans.CopySpeedsFrom(proposedFlights);
                 panelAirspace.Invalidate();
-                MessageBox.Show("Speed changes applied.");
 
                 // A speed change can create a new conflict, so we check the conflicts again
                 predictedConflictsChecked = false;
@@ -627,24 +612,49 @@ namespace AirTrafficSimForms
                 return;
             }
 
-            DialogResult answer = MessageBox.Show(
-                "These flights will enter a restricted zone:\n\n" + warnings
-                + "\nDo you want to move them to the closest free level (above or below the zones)?",
-                "Restricted zones",
-                MessageBoxButtons.YesNo);
+            GameMessageForm question = new GameMessageForm();
+            question.SetMessage("\u26A0 RESTRICTED ZONES", "Some flights will fly through a forbidden area",
+                warnings + "\nThey can avoid it by flying above or below the zone. "
+                + "The closest free level will be chosen for each flight.",
+                "", Color.Firebrick, "Change levels", true);
+            question.SetQuestion("Change levels", "Keep them");
+            question.UseLightTheme();
 
-            if (answer == DialogResult.Yes)
+            if (question.ShowDialog() == DialogResult.Yes)
             {
-                int moved = flightPlans.MoveOutOfZones(zones, CycleTime);
+                // Levels before the change, to show what has changed
+                List<int> oldLevels = new List<int>();
+                for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+                {
+                    oldLevels.Add(flightPlans.GetFlightPlan(i).GetLevel());
+                }
+
+                flightPlans.MoveOutOfZones(zones, CycleTime);
+
+                string changes = "";
+                for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+                {
+                    FlightPlan flight = flightPlans.GetFlightPlan(i);
+                    if (flight.GetLevel() != oldLevels[i])
+                    {
+                        changes += "\u2708  " + flight.GetId() + ":  FL" + oldLevels[i] + "  \u2192  FL" + flight.GetLevel() + "\n";
+                    }
+                }
+
+                GameMessageForm result = new GameMessageForm();
                 string stillInside = flightPlans.GetZoneWarnings(zones, CycleTime);
                 if (stillInside == "")
                 {
-                    MessageBox.Show(moved + " flights have changed their level. No flight will enter a zone.");
+                    result.SetMessage("\u2714 LEVELS CHANGED", "No flight will enter a restricted zone",
+                        changes, "", Color.ForestGreen, "OK", false);
                 }
                 else
                 {
-                    MessageBox.Show(moved + " flights have changed their level, but these still enter a zone:\n\n" + stillInside);
+                    result.SetMessage("\u26A0 NOT ENOUGH", "Some flights still enter a zone",
+                        changes + "\nStill inside a zone:\n" + stillInside, "", Color.Firebrick, "OK", false);
                 }
+                result.UseLightTheme();
+                result.ShowDialog();
                 panelAirspace.Invalidate();
 
                 // A level change can create or solve conflicts, so the conflicts are checked again
@@ -665,9 +675,12 @@ namespace AirTrafficSimForms
 
                     timer1.Stop();
 
-                    MessageBox.Show(
-                        "WARNING: restricted zone!\n" + message + "The simulation has been paused. Press Start to continue."
-                    );
+                    GameMessageForm alarm = new GameMessageForm();
+                    alarm.SetMessage("\u26D4 ZONE ALARM", "A flight has entered a restricted zone",
+                        message + "\nThe simulation has been paused. Change its level or press Start to continue.",
+                        "", Color.Firebrick, "OK", false);
+                    alarm.UseLightTheme();
+                    alarm.ShowDialog();
                 }
             }
             else
@@ -692,11 +705,21 @@ namespace AirTrafficSimForms
 
             if (flightPlans.HasConflictsWhenSimulating(SafetyDistance, CycleTime))
             {
-                MessageBox.Show("There will still be conflicts. Try another hold, speed or level.");
+                GameMessageForm result = new GameMessageForm();
+                result.SetMessage("\u26A0 STILL IN CONFLICT", "The hold is not enough",
+                    "Some flights will still be too close. Try another hold, or change a speed or a level.",
+                    "", Color.DarkOrange, "OK", false);
+                result.UseLightTheme();
+                result.ShowDialog();
             }
             else
             {
-                MessageBox.Show("No conflicts are expected. Press Start to continue.");
+                GameMessageForm result = new GameMessageForm();
+                result.SetMessage("\u2714 NO CONFLICTS", "The hold has solved the problem",
+                    "No conflicts are expected now. Press Start to continue the simulation.",
+                    "", Color.ForestGreen, "OK", false);
+                result.UseLightTheme();
+                result.ShowDialog();
             }
         }
 
@@ -787,6 +810,246 @@ namespace AirTrafficSimForms
                 points[i] = new Point(Convert.ToInt32(x), Convert.ToInt32(y));
             }
             g.FillPolygon(brush, points);
+        }
+
+        // ===== [EXTRA] Clearer arrival sequencer (Emma) =====
+
+        // Explains what the sequencer does when no airport has more than one arrival.
+        private void ShowNoSharedDestinations()
+        {
+            ShowSequenceMessage("\u2708 ARRIVAL SEQUENCE", "No airport has more than one arrival",
+                "The sequencer orders the flights that land at the same airport (the same destination) "
+                + "and slows down the ones that would land too close to the previous one.\n\n"
+                + "In the flights loaded now every flight goes to a different destination, "
+                + "so there is nothing to order.\n\n"
+                + "Try it with FlightData.txt or Pruebas\\13_secuenciador.txt.",
+                Color.RoyalBlue, false);
+        }
+
+        // Shows a message of the sequencer. If question is true it has the buttons Apply / Cancel
+        // and returns DialogResult.Yes if the user wants to apply the changes.
+        private DialogResult ShowSequenceMessage(string title, string subtitle, string text, Color color, bool question)
+        {
+            GameMessageForm message = new GameMessageForm();
+            message.SetMessage(title, subtitle, text, "", color, "OK", question);
+            if (question)
+            {
+                message.SetQuestion("Apply changes", "Cancel");
+            }
+            message.UseLightTheme();
+            return message.ShowDialog();
+        }
+
+        // Draws an airport at each destination where more than one flight is going to land,
+        // with the number of flights that will land there.
+        private void DrawAirports(Graphics g, double margin, double scale)
+        {
+            for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+            {
+                FlightPlan flight = flightPlans.GetFlightPlan(i);
+                int count = flightPlans.GetFlightsToSameDestination(flight);
+
+                // Each airport is drawn only once: by the flight that lands first there
+                if (count > 1 && flightPlans.GetLandingOrder(flight) == 1)
+                {
+                    int ax = Convert.ToInt32(margin + (flight.GetDestination().GetX() - minX) * scale);
+                    int ay = Convert.ToInt32(margin + (maxY - flight.GetDestination().GetY()) * scale);
+
+                    g.FillEllipse(new SolidBrush(Color.FromArgb(45, Color.RoyalBlue)), ax - 34, ay - 34, 68, 68);
+                    g.DrawEllipse(new Pen(Color.RoyalBlue, 2), ax - 34, ay - 34, 68, 68);
+
+                    // Runway: dark strip with white dashes
+                    g.FillRectangle(Brushes.DimGray, ax - 26, ay - 7, 52, 14);
+                    Pen dashes = new Pen(Color.White, 2);
+                    dashes.DashStyle = DashStyle.Dash;
+                    g.DrawLine(dashes, ax - 22, ay, ax + 22, ay);
+
+                    DrawLabel(g, "AIRPORT \u2022 " + count + " arrivals", Brushes.RoyalBlue, ax - 60, ay + 40);
+                }
+            }
+        }
+
+        // Draws the landing order (#1, #2...) next to a flight that shares its destination with others.
+        private void DrawLandingOrder(Graphics g, FlightPlan flight, int px, int py)
+        {
+            int order = flightPlans.GetLandingOrder(flight);
+            if (order == 0)
+            {
+                return;
+            }
+
+            g.FillEllipse(Brushes.RoyalBlue, px - 38, py + 4, 28, 28);
+            g.DrawEllipse(new Pen(Color.White, 2), px - 38, py + 4, 28, 28);
+            Font orderFont = new Font("Segoe UI", 9, FontStyle.Bold);
+            SizeF size = g.MeasureString("#" + order, orderFont);
+            g.DrawString("#" + order, orderFont, Brushes.White, px - 24 - size.Width / 2, py + 18 - size.Height / 2);
+        }
+
+        // ===== [EXTRA] Readable labels (Emma) =====
+
+        // Writes text in a white box with a border, so it can be read over routes and circles.
+        // (x, y) is the plane: the box goes up and to the right of it.
+        private void DrawLabel(Graphics g, string text, Brush brush, int x, int y)
+        {
+            Font labelFont = new Font("Segoe UI", 9, FontStyle.Bold);
+            SizeF size = g.MeasureString(text, labelFont);
+            int bx = x + 14;
+            int by = y - 26;
+            int width = Convert.ToInt32(size.Width) + 6;
+            int height = Convert.ToInt32(size.Height) + 2;
+
+            g.FillRectangle(new SolidBrush(Color.FromArgb(225, Color.White)), bx, by, width, height);
+            g.DrawRectangle(new Pen(brush, 1), bx, by, width, height);
+            g.DrawString(text, labelFont, brush, bx + 3, by + 1);
+        }
+
+        // ===== [EXTRA] Full restart (Emma) =====
+        // Restart also gives back the speeds and levels of the beginning, so the conflicts can be solved again.
+
+        FlightPlanList originalFlights = new FlightPlanList(); // flights as they were when the simulation opened
+
+        // Shows the changes of the sequencer: one line for each flight that slows down and a chart with the
+        // landing times before (red if too close) and after (green), so it is easy to see why it is needed.
+        private DialogResult ShowSequenceChanges(FlightPlanList proposed, double separation)
+        {
+            string text = "";
+            for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+            {
+                FlightPlan before = flightPlans.GetFlightPlan(i);
+                FlightPlan after = proposed.GetFlightPlan(i);
+                if (Math.Round(before.GetSpeed()) != Math.Round(after.GetSpeed()))
+                {
+                    text += "\u2708  " + before.GetId() + " slows down:  " + before.GetSpeed().ToString("F0")
+                        + " \u2192 " + after.GetSpeed().ToString("F0") + " km/h\n";
+                }
+            }
+            text += "\nSo there are at least " + separation + " minutes between two landings at the same airport:";
+
+            GameMessageForm message = new GameMessageForm();
+            message.SetMessage("\u2708 ARRIVAL SEQUENCE", "Flights to the same airport land one after another",
+                text, "", Color.RoyalBlue, "Apply changes", true);
+            message.SetQuestion("Apply changes", "Cancel");
+            message.UseLightTheme();
+            message.SetPicture(DrawSequenceChart(proposed, separation));
+            return message.ShowDialog();
+        }
+
+        // Draws a chart with one block per airport: a time line with the landing minute of each flight
+        // now (BEFORE) and with the new speeds (AFTER). Too close landings are red, good ones green.
+        private Bitmap DrawSequenceChart(FlightPlanList proposed, double separation)
+        {
+            // Airports (destinations) with more than one flight
+            List<Position> airports = new List<Position>();
+            for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+            {
+                FlightPlan flight = flightPlans.GetFlightPlan(i);
+                if (flightPlans.GetFlightsToSameDestination(flight) > 1)
+                {
+                    bool found = false;
+                    for (int k = 0; k < airports.Count; k++)
+                    {
+                        if (airports[k].GetX() == flight.GetDestination().GetX() && airports[k].GetY() == flight.GetDestination().GetY())
+                        {
+                            found = true;
+                        }
+                    }
+                    if (!found)
+                    {
+                        airports.Add(flight.GetDestination());
+                    }
+                }
+            }
+
+            int width = 480;
+            int blockHeight = 120;
+            Bitmap chart = new Bitmap(width, Math.Max(1, airports.Count) * blockHeight);
+            Graphics g = Graphics.FromImage(chart);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.Clear(Color.White);
+            Font font = new Font("Segoe UI", 8, FontStyle.Bold);
+            Font titleFont = new Font("Segoe UI", 9, FontStyle.Bold);
+
+            for (int a = 0; a < airports.Count; a++)
+            {
+                int top = a * blockHeight;
+
+                // Flights of this airport, their minute of landing before and after
+                List<string> ids = new List<string>();
+                List<double> before = new List<double>();
+                List<double> after = new List<double>();
+                double minTime = double.MaxValue;
+                double maxTime = double.MinValue;
+                for (int i = 0; i < flightPlans.GetFlightCount(); i++)
+                {
+                    FlightPlan flight = flightPlans.GetFlightPlan(i);
+                    if (!flight.HasArrived() && flight.GetDestination().GetX() == airports[a].GetX()
+                        && flight.GetDestination().GetY() == airports[a].GetY())
+                    {
+                        ids.Add(flight.GetId());
+                        before.Add(flightPlans.GetMinutesToArrival(flight));
+                        after.Add(proposed.GetMinutesToArrival(proposed.GetFlightPlan(i)));
+                        minTime = Math.Min(minTime, Math.Min(before[before.Count - 1], after[after.Count - 1]));
+                        maxTime = Math.Max(maxTime, Math.Max(before[before.Count - 1], after[after.Count - 1]));
+                    }
+                }
+                minTime = Math.Floor(minTime) - 2;
+                maxTime = Math.Ceiling(maxTime) + 2;
+
+                g.DrawString("AIRPORT (" + airports[a].GetX() + ", " + airports[a].GetY() + ")", titleFont, Brushes.RoyalBlue, 0, top);
+
+                int left = 70;
+                int right = width - 15;
+                int yBefore = top + 45;
+                int yAfter = top + 90;
+                g.DrawString("BEFORE", font, Brushes.Firebrick, 0, yBefore - 7);
+                g.DrawString("AFTER", font, Brushes.ForestGreen, 0, yAfter - 7);
+                g.DrawLine(Pens.LightGray, left, yBefore, right, yBefore);
+                g.DrawLine(Pens.LightGray, left, yAfter, right, yAfter);
+
+                for (int k = 0; k < ids.Count; k++)
+                {
+                    int xBefore = Convert.ToInt32(left + (before[k] - minTime) / (maxTime - minTime) * (right - left));
+                    int xAfter = Convert.ToInt32(left + (after[k] - minTime) / (maxTime - minTime) * (right - left));
+
+                    // Red if it lands too close to another flight of this airport
+                    bool tooClose = false;
+                    for (int m = 0; m < ids.Count; m++)
+                    {
+                        if (m != k && Math.Abs(before[m] - before[k]) < separation - 0.01)
+                        {
+                            tooClose = true;
+                        }
+                    }
+                    Brush beforeBrush = Brushes.ForestGreen;
+                    if (tooClose)
+                    {
+                        beforeBrush = Brushes.Firebrick;
+                    }
+
+                    // Arrow from the old minute to the new one if it changes
+                    if (Math.Abs(after[k] - before[k]) > 0.05)
+                    {
+                        Pen arrow = new Pen(Color.Silver, 1);
+                        arrow.DashStyle = DashStyle.Dash;
+                        g.DrawLine(arrow, xBefore, yBefore + 6, xAfter, yAfter - 6);
+                    }
+
+                    g.FillEllipse(beforeBrush, xBefore - 6, yBefore - 6, 12, 12);
+                    g.FillEllipse(Brushes.ForestGreen, xAfter - 6, yAfter - 6, 12, 12);
+                    g.DrawString(ids[k], font, beforeBrush, xBefore - 14, yBefore - 22 - (k % 2) * 10);
+                    g.DrawString(ids[k] + " " + after[k].ToString("F0") + "'", font, Brushes.ForestGreen, xAfter - 14, yAfter + 7);
+                }
+            }
+            return chart;
+        }
+
+        // ===== [EXTRA] Pause when another window opens (Emma) =====
+
+        // When another window opens (flight data, change speed, a message...) or the user goes to another
+        // program, the simulation pauses, so nothing happens while the user is not looking (sender and e are unused).
+        private void SimulationForm_Deactivate(object sender, EventArgs e)
+        {
+            timer1.Stop();
         }
     }
 }

@@ -62,7 +62,7 @@ namespace AirTrafficSimForms
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Please click on a flight, not on the header.");
+                new GameMessageForm().ShowError("Please click on a flight, not on the header.");
                 return;
             }
 
@@ -83,7 +83,7 @@ namespace AirTrafficSimForms
                 }
             }
 
-            MessageBox.Show(message, "Flight distances");
+            new GameMessageForm().ShowInfo("\u2708  FLIGHT DISTANCES", message);
         }
 
         // Closes the flight table (sender and e are unused).

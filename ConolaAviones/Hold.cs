@@ -40,25 +40,25 @@ namespace AirTrafficSimForms
 
                 if (result == 0)
                 {
-                    MessageBox.Show("Flight " + id + " will wait " + cycles + " cycles.");
+                    new GameMessageForm().ShowSuccess("Flight " + id + " will wait " + cycles + " cycles.");
                     this.Close();
                 }
                 else if (result == -1)
                 {
-                    MessageBox.Show("There is no flight with this ID.");
+                    new GameMessageForm().ShowError("There is no flight with this ID.");
                 }
                 else if (result == -2)
                 {
-                    MessageBox.Show("This flight has already arrived, it cannot hold.");
+                    new GameMessageForm().ShowError("This flight has already arrived, it cannot hold.");
                 }
                 else
                 {
-                    MessageBox.Show("The hold must be between 1 and 10 cycles.");
+                    new GameMessageForm().ShowError("The hold must be between 1 and 10 cycles.");
                 }
             }
             catch (Exception)
             {
-                MessageBox.Show("The hold must be a whole number of cycles (for example 3).");
+                new GameMessageForm().ShowError("The hold must be a whole number of cycles (for example 3).");
             }
         }
 

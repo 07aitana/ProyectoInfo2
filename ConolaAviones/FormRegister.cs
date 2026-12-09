@@ -28,15 +28,15 @@ namespace AirTrafficSimForms
 
             if (username == "" || password == "" || confirmPassword == "")
             {
-                MessageBox.Show("Please fill in all fields.");
+                new GameMessageForm().ShowError("Please fill in all fields.");
             }
             else if (username.Contains("'") || password.Contains("'"))
             {
-                MessageBox.Show("The username and the password cannot contain the character '");
+                new GameMessageForm().ShowError("The username and the password cannot contain the character '");
             }
             else if (password != confirmPassword)
             {
-                MessageBox.Show("Passwords do not match.");
+                new GameMessageForm().ShowError("Passwords do not match.");
             }
             else
             {
@@ -48,25 +48,25 @@ namespace AirTrafficSimForms
                     {
                         if (db.UserExists(username))
                         {
-                            MessageBox.Show("Username already exists.");
+                            new GameMessageForm().ShowError("Username already exists.");
                             db.CloseConnection();
                         }
                         else
                         {
                             db.RegisterUser(username, password);
                             db.CloseConnection();
-                            MessageBox.Show("Account created successfully.");
+                            new GameMessageForm().ShowSuccess("Account created successfully.");
                             this.Close();
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Database file not found (users.db).");
+                        new GameMessageForm().ShowError("Database file not found (users.db).");
                     }
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Error reading the user database (users.db).");
+                    new GameMessageForm().ShowError("Error reading the user database (users.db).");
                 }
             }
         }

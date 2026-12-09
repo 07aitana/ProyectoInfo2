@@ -52,7 +52,7 @@
             this.CloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.CloseBtn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.CloseBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.CloseBtn.Location = new System.Drawing.Point(280, 370);
+            this.CloseBtn.Location = new System.Drawing.Point(280, 410);
             this.CloseBtn.Name = "CloseBtn";
             this.CloseBtn.Size = new System.Drawing.Size(120, 38);
             this.CloseBtn.TabIndex = 2;
@@ -98,7 +98,8 @@
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 30;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(380, 248);
+            this.dataGridView1.Size = new System.Drawing.Size(380, 284);
+            this.dataGridView1.ScrollBars = System.Windows.Forms.ScrollBars.None;
             this.dataGridView1.TabIndex = 3;
             // 
             // timer1
@@ -146,7 +147,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.CloseBtn;
-            this.ClientSize = new System.Drawing.Size(420, 425);
+            this.ClientSize = new System.Drawing.Size(420, 466);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.CloseBtn);
             this.Controls.Add(this.panelHeader);

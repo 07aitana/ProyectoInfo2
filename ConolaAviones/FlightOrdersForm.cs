@@ -54,25 +54,25 @@ namespace AirTrafficSimForms
                 }
                 else if (result == -1 || result == -2)
                 {
-                    MessageBox.Show("This flight is not in the air any more.");
+                    new GameMessageForm().ShowError("This flight is not in the air any more.");
                     this.Close();
                 }
                 else if (result == -3)
                 {
-                    MessageBox.Show("The speed must be between 200 and 900 km/h.");
+                    new GameMessageForm().ShowError("The speed must be between 200 and 900 km/h.");
                 }
                 else if (result == -4)
                 {
-                    MessageBox.Show("The level must be between 100 and 450.");
+                    new GameMessageForm().ShowError("The level must be between 100 and 450.");
                 }
                 else
                 {
-                    MessageBox.Show("The hold must be between 0 and 30 minutes.");
+                    new GameMessageForm().ShowError("The hold must be between 0 and 30 minutes.");
                 }
             }
             catch (Exception)
             {
-                MessageBox.Show("Speed must be a number, and level and hold whole numbers.");
+                new GameMessageForm().ShowError("Speed must be a number, and level and hold whole numbers.");
             }
         }
 

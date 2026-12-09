@@ -42,19 +42,19 @@ namespace AirTrafficSimForms
 
                 if (name == "" || name.Contains(" "))
                 {
-                    MessageBox.Show("The zone name cannot be empty or contain spaces.");
+                    new GameMessageForm().ShowError("The zone name cannot be empty or contain spaces.");
                     return;
                 }
 
                 if (radius <= 0)
                 {
-                    MessageBox.Show("The radius cannot be 0 or negative");
+                    new GameMessageForm().ShowError("The radius cannot be 0 or negative");
                     return;
                 }
 
                 if (minLevel < 0 || maxLevel > 600 || minLevel >= maxLevel)
                 {
-                    MessageBox.Show("The levels must be between 0 and 600, and the lowest smaller than the highest\n(for example from 100 to 250).");
+                    new GameMessageForm().ShowError("The levels must be between 0 and 600, and the lowest smaller than the highest\n(for example from 100 to 250).");
                     return;
                 }
 
@@ -63,11 +63,11 @@ namespace AirTrafficSimForms
 
                 if (!added)
                 {
-                    MessageBox.Show("A zone with this name already exists.");
+                    new GameMessageForm().ShowError("A zone with this name already exists.");
                     return;
                 }
 
-                MessageBox.Show("Zone added successfully");
+                new GameMessageForm().ShowSuccess("Zone added successfully");
                 NameBox.Clear();
                 XBox.Clear();
                 YBox.Clear();
@@ -77,7 +77,7 @@ namespace AirTrafficSimForms
             }
             catch (Exception)
             {
-                MessageBox.Show("Error adding the zone. X, Y and the radius must be numbers, and the levels whole numbers.");
+                new GameMessageForm().ShowError("Error adding the zone. X, Y and the radius must be numbers, and the levels whole numbers.");
             }
         }
 

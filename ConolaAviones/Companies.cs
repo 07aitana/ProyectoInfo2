@@ -35,7 +35,7 @@ namespace AirTrafficSimForms
 
                     if (dt == null)
                     {
-                        MessageBox.Show("Error reading the companies database.");
+                        new GameMessageForm().ShowError("Error reading the companies database.");
                     }
                     else
                     {
@@ -44,12 +44,12 @@ namespace AirTrafficSimForms
                 }
                 else
                 {
-                    MessageBox.Show("Database file not found (users.db).");
+                    new GameMessageForm().ShowError("Database file not found (users.db).");
                 }
             }
             catch
             {
-                MessageBox.Show("Error accessing the database.");
+                new GameMessageForm().ShowError("Error accessing the database.");
             }
         }
 
@@ -79,7 +79,7 @@ namespace AirTrafficSimForms
             // Check empty fields.
             if (name == "" || phone == "" || email == "")
             {
-                MessageBox.Show("Please complete all fields.");
+                new GameMessageForm().ShowError("Please complete all fields.");
                 return;
             }
 
@@ -88,7 +88,7 @@ namespace AirTrafficSimForms
             {
                 if (!char.IsDigit(phone[i]))
                 {
-                    MessageBox.Show("The telephone must contain only numbers.");
+                    new GameMessageForm().ShowError("The telephone must contain only numbers.");
                     return;
                 }
             }
@@ -96,7 +96,7 @@ namespace AirTrafficSimForms
             // Check email format.
             if (!email.Contains("@"))
             {
-                MessageBox.Show("Invalid email address.");
+                new GameMessageForm().ShowError("Invalid email address.");
                 return;
             }
 
@@ -110,17 +110,17 @@ namespace AirTrafficSimForms
 
                     if (dt == null)
                     {
-                        MessageBox.Show("Error reading the database.");
+                        new GameMessageForm().ShowError("Error reading the database.");
                     }
                     else if (dt.Rows.Count > 0)
                     {
-                        MessageBox.Show("This company already exists.");
+                        new GameMessageForm().ShowError("This company already exists.");
                     }
                     else
                     {
                         if (db.AddCompany(name, phone, email))
                         {
-                            MessageBox.Show("Company added successfully.");
+                            new GameMessageForm().ShowSuccess("Company added successfully.");
 
                             nameBox.Clear();
                             phoneBox.Clear();
@@ -128,7 +128,7 @@ namespace AirTrafficSimForms
                         }
                         else
                         {
-                            MessageBox.Show("Could not add the company.");
+                            new GameMessageForm().ShowError("Could not add the company.");
                         }
                     }
 
@@ -138,12 +138,12 @@ namespace AirTrafficSimForms
                 }
                 else
                 {
-                    MessageBox.Show("Could not open the database.");
+                    new GameMessageForm().ShowError("Could not open the database.");
                 }
             }
             catch
             {
-                MessageBox.Show("Error accessing the database.");
+                new GameMessageForm().ShowError("Error accessing the database.");
             }
         }
 
@@ -154,7 +154,7 @@ namespace AirTrafficSimForms
             // Check if the company name is empty.
             if (name == "")
             {
-                MessageBox.Show("Please enter the company name.");
+                new GameMessageForm().ShowError("Please enter the company name.");
                 return;
             }
 
@@ -168,17 +168,17 @@ namespace AirTrafficSimForms
 
                     if (dt == null)
                     {
-                        MessageBox.Show("Error reading the database.");
+                        new GameMessageForm().ShowError("Error reading the database.");
                     }
                     else if (dt.Rows.Count == 0)
                     {
-                        MessageBox.Show("This company does not exist.");
+                        new GameMessageForm().ShowError("This company does not exist.");
                     }
                     else
                     {
                         if (db.DeleteCompany(name))
                         {
-                            MessageBox.Show("Company deleted successfully.");
+                            new GameMessageForm().ShowSuccess("Company deleted successfully.");
 
                             nameBox.Clear();
                             phoneBox.Clear();
@@ -186,7 +186,7 @@ namespace AirTrafficSimForms
                         }
                         else
                         {
-                            MessageBox.Show("Could not delete the company.");
+                            new GameMessageForm().ShowError("Could not delete the company.");
                         }
                     }
 
@@ -196,12 +196,12 @@ namespace AirTrafficSimForms
                 }
                 else
                 {
-                    MessageBox.Show("Could not open the database.");
+                    new GameMessageForm().ShowError("Could not open the database.");
                 }
             }
             catch
             {
-                MessageBox.Show("Error accessing the database.");
+                new GameMessageForm().ShowError("Error accessing the database.");
             }
         }
     }

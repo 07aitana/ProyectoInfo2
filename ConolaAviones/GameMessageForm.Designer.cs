@@ -144,7 +144,7 @@
             this.MinimizeBox = false;
             this.Name = "GameMessageForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "AirTrafficSim - Training mode";
+            this.Text = "AirTrafficSim";
             this.panelHeader.ResumeLayout(false);
             this.ResumeLayout(false);
 

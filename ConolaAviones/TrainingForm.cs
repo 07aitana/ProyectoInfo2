@@ -130,19 +130,19 @@ namespace AirTrafficSimForms
 
             if (result == -1)
             {
-                MessageBox.Show("The file does not exist.");
+                new GameMessageForm().ShowError("The file does not exist.");
             }
             else if (result == -2)
             {
-                MessageBox.Show("The file does not contain any flight.");
+                new GameMessageForm().ShowError("The file does not contain any flight.");
             }
             else if (result == -3)
             {
-                MessageBox.Show("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed Level");
+                new GameMessageForm().ShowError("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed Level");
             }
             else if (result == -4)
             {
-                MessageBox.Show("The file has two flights with the same ID.");
+                new GameMessageForm().ShowError("The file has two flights with the same ID.");
             }
 
             if (result != 0)
@@ -794,6 +794,12 @@ namespace AirTrafficSimForms
         {
             timer1.Stop();
             this.Close();
+        }
+
+        // Pauses the game when another window opens or the user goes to another program (sender and e are unused).
+        private void TrainingForm_Deactivate(object sender, EventArgs e)
+        {
+            timer1.Stop();
         }
     }
 }

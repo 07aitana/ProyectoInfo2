@@ -42,7 +42,7 @@ namespace AirTrafficSimForms
         {
             if (selectedRowIndex == -1)
             {
-                MessageBox.Show("Please select a flight.");
+                new GameMessageForm().ShowError("Please select a flight.");
                 return;
             }
 
@@ -52,7 +52,7 @@ namespace AirTrafficSimForms
 
                 if (speed <= 0)
                 {
-                    MessageBox.Show("Please enter a positive velocity.");
+                    new GameMessageForm().ShowError("Please enter a positive velocity.");
                     return;
                 }
 
@@ -79,11 +79,11 @@ namespace AirTrafficSimForms
 
                 vuelosGrid.Rows[selectedRowIndex].Cells[1].Value = speed;
 
-                MessageBox.Show("Velocity updated successfully");
+                new GameMessageForm().ShowSuccess("Velocity updated successfully");
             }
             catch (Exception)
             {
-                MessageBox.Show("Please enter a valid velocity.");
+                new GameMessageForm().ShowError("Please enter a valid velocity.");
             }
         }
 
@@ -128,7 +128,7 @@ namespace AirTrafficSimForms
             }
             else
             {
-                MessageBox.Show("Please click on a flight, not on the header.");
+                new GameMessageForm().ShowError("Please click on a flight, not on the header.");
             }
         }
     }

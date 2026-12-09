@@ -368,6 +368,7 @@
             this.panelHeader.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            this.Deactivate += new System.EventHandler(this.SimulationForm_Deactivate);
             this.ResumeLayout(false);
 
         }

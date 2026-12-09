@@ -28,12 +28,12 @@ namespace AirTrafficSimForms
 
             if (username == "" || password == "")
             {
-                MessageBox.Show("Please fill in all fields.");
+                new GameMessageForm().ShowError("Please fill in all fields.");
             }
             else if (username.Contains("'") || password.Contains("'"))
             {
                 // A single quote would break the quoted SQL value.
-                MessageBox.Show("The username and the password cannot contain the character '");
+                new GameMessageForm().ShowError("The username and the password cannot contain the character '");
             }
             else
             {
@@ -48,23 +48,23 @@ namespace AirTrafficSimForms
 
                         if (!loginSucceeded)
                         {
-                            MessageBox.Show("Incorrect username or password.");
+                            new GameMessageForm().ShowError("Incorrect username or password.");
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Database file not found (users.db).");
+                        new GameMessageForm().ShowError("Database file not found (users.db).");
                     }
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Error reading the user database (users.db).");
+                    new GameMessageForm().ShowError("Error reading the user database (users.db).");
                 }
             }
 
             if (loginSucceeded)
             {
-                MessageBox.Show("Login successful.");
+                new GameMessageForm().ShowSuccess("Login successful.");
 
                 this.Hide();
                 MainForm main = new MainForm();

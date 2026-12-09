@@ -532,6 +532,79 @@ namespace FlightLib
             return arrivalReport;
         }
 
+        // (Added by Emma) Returns the minutes flight still needs to land at its current speed.
+        public double GetMinutesToArrival(FlightPlan flight)
+        {
+            return MinutesToArrival(flight);
+        }
+
+        // (Added by Emma) Returns true if at least two flights still flying go to the same destination.
+        public bool HasSharedDestinations()
+        {
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                if (GetFlightsToSameDestination(flightPlans[i]) > 1)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // (Added by Emma) Returns how many flights still flying go to the same destination as flight
+        // (flight included), or 0 if flight has already arrived.
+        public int GetFlightsToSameDestination(FlightPlan flight)
+        {
+            if (flight.HasArrived())
+            {
+                return 0;
+            }
+            int count = 0;
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                if (!flightPlans[i].HasArrived() && SameDestination(flight, flightPlans[i]))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        // (Added by Emma) Returns the landing order of flight among the flights going to its destination
+        // (1 = lands first), or 0 if no other flight goes there.
+        public int GetLandingOrder(FlightPlan flight)
+        {
+            if (GetFlightsToSameDestination(flight) < 2)
+            {
+                return 0;
+            }
+            int order = 1;
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                FlightPlan other = flightPlans[i];
+                if (other != flight && !other.HasArrived() && SameDestination(flight, other)
+                    && MinutesToArrival(other) < MinutesToArrival(flight))
+                {
+                    order++;
+                }
+            }
+            return order;
+        }
+
+        // ===== [EXTRA] Full restart (Emma) =====
+
+        // Gives every flight the speed and level it has in original (same flights, same order) and removes
+        // the holds. The change is not saved in the list of speed changes, because it is only a restart.
+        public void RestoreSpeedsAndLevels(FlightPlanList original)
+        {
+            for (int i = 0; i < flightPlans.Count && i < original.GetFlightCount(); i++)
+            {
+                flightPlans[i].SetSpeed(original.GetFlightPlan(i).GetSpeed());
+                flightPlans[i].SetLevel(original.GetFlightPlan(i).GetLevel());
+                flightPlans[i].SetHoldCycles(0);
+            }
+        }
+
         // ===== [EXTRA] Hold (Emma) =====
 
         Stack<List<int>> holdHistory = new Stack<List<int>>();
@@ -660,8 +733,8 @@ namespace FlightLib
                 int j = FirstZoneEntered(i, flightPlans[i].GetLevel(), zones, cycleTime);
                 if (j != -1)
                 {
-                    message += flightPlans[i].GetId() + " (FL" + flightPlans[i].GetLevel() + ") will enter "
-                        + zones.GetZone(j).GetName() + " (" + zones.GetZone(j).GetLevelsText() + ")\n";
+                    message += "\u2708  " + flightPlans[i].GetId() + " at FL" + flightPlans[i].GetLevel() + "  \u2192  "
+                        + zones.GetZone(j).GetName() + " (forbidden " + zones.GetZone(j).GetLevelsText() + ")\n";
                 }
             }
             return message;

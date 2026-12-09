@@ -44,32 +44,32 @@ namespace AirTrafficSimForms
                 // The flight file uses spaces to separate fields.
                 if (id == "" || company == "" || id.Contains(" ") || company.Contains(" "))
                 {
-                    MessageBox.Show("The ID and the airline cannot be empty or contain spaces.");
+                    new GameMessageForm().ShowError("The ID and the airline cannot be empty or contain spaces.");
                     return;
                 }
 
                 if (speed <= 0)
                 {
-                    MessageBox.Show("The speed must be greater than 0.");
+                    new GameMessageForm().ShowError("The speed must be greater than 0.");
                     return;
                 }
                 if (level <= 0)
                 {
-                    MessageBox.Show("The level must be greater than 0.");
+                    new GameMessageForm().ShowError("The level must be greater than 0.");
                     return;
                 }
                 for (int i = 0; i < flightPlans.GetFlightCount(); i++)
                 {
                     if (flightPlans.GetFlightPlan(i).GetId() == id)
                     {
-                        MessageBox.Show("A flight with this ID already exists.");
+                        new GameMessageForm().ShowError("A flight with this ID already exists.");
                         return;
                     }
                 }
 
                 FlightPlan newFlight = new FlightPlan(id, company, x1, y1, x2, y2, speed, level);
                 flightPlans.AddFlight(newFlight);
-                MessageBox.Show("Flight added successfully");
+                new GameMessageForm().ShowSuccess("Flight added successfully");
                 IDBox.Clear();
                 CompanyBox.Clear();
                 X1Box.Clear();
@@ -81,7 +81,7 @@ namespace AirTrafficSimForms
             }
             catch (Exception)
             {
-                MessageBox.Show("Error adding the flight. Please check the input values.");
+                new GameMessageForm().ShowError("Error adding the flight. Please check the input values.");
             }
         }
 

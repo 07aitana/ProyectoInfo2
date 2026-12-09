@@ -40,28 +40,28 @@ namespace AirTrafficSimForms
 
                     if (result == 0)
                     {
-                        MessageBox.Show(flightPlans.GetFlightCount() + " flights loaded successfully.");
+                        new GameMessageForm().ShowSuccess(flightPlans.GetFlightCount() + " flights loaded successfully.");
                     }
                     else if (result == -1)
                     {
-                        MessageBox.Show("The file does not exist.");
+                        new GameMessageForm().ShowError("The file does not exist.");
                     }
                     else if (result == -2)
                     {
-                        MessageBox.Show("The file does not contain any flight.");
+                        new GameMessageForm().ShowError("The file does not contain any flight.");
                     }
                     else if (result == -3)
                     {
-                        MessageBox.Show("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed Level\n(speed and level must be greater than 0).\nNo flights have been loaded.");
+                        new GameMessageForm().ShowError("The file has a wrong line. Each line must be:\nID Company Xinitial Yinitial Xfinal Yfinal Speed Level\n(speed and level must be greater than 0).\nNo flights have been loaded.");
                     }
                     else
                     {
-                        MessageBox.Show("The file has two flights with the same ID. No flights have been loaded.");
+                        new GameMessageForm().ShowError("The file has two flights with the same ID. No flights have been loaded.");
                     }
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Error loading the file. Please check its contents.");
+                    new GameMessageForm().ShowError("Error loading the file. Please check its contents.");
                 }
             }
         }
@@ -84,13 +84,13 @@ namespace AirTrafficSimForms
         {
             if (!settingsLoaded)
             {
-                MessageBox.Show("First enter the safety distance and cycle time.");
+                new GameMessageForm().ShowError("First enter the safety distance and cycle time.");
                 return;
             }
 
             if (flightPlans.GetFlightCount() == 0)
             {
-                MessageBox.Show("You must load the flight plans first.");
+                new GameMessageForm().ShowError("You must load the flight plans first.");
                 return;
             }
 
@@ -140,28 +140,28 @@ namespace AirTrafficSimForms
 
                     if (result == 0)
                     {
-                        MessageBox.Show(zones.GetZoneCount() + " zones loaded successfully.");
+                        new GameMessageForm().ShowSuccess(zones.GetZoneCount() + " zones loaded successfully.");
                     }
                     else if (result == -1)
                     {
-                        MessageBox.Show("The file does not exist.");
+                        new GameMessageForm().ShowError("The file does not exist.");
                     }
                     else if (result == -2)
                     {
-                        MessageBox.Show("The file does not contain any zone.");
+                        new GameMessageForm().ShowError("The file does not contain any zone.");
                     }
                     else if (result == -3)
                     {
-                        MessageBox.Show("The file has a wrong line. Each line must be:\nName X Y Radius MinLevel MaxLevel\n(radius greater than 0 and MinLevel smaller than MaxLevel).\nNo zones have been loaded.");
+                        new GameMessageForm().ShowError("The file has a wrong line. Each line must be:\nName X Y Radius MinLevel MaxLevel\n(radius greater than 0 and MinLevel smaller than MaxLevel).\nNo zones have been loaded.");
                     }
                     else
                     {
-                        MessageBox.Show("The file has two zones with the same name. No zones have been loaded.");
+                        new GameMessageForm().ShowError("The file has two zones with the same name. No zones have been loaded.");
                     }
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Error loading the zones file. Please check its contents.");
+                    new GameMessageForm().ShowError("Error loading the zones file. Please check its contents.");
                 }
             }
         }

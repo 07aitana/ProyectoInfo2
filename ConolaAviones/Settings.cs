@@ -27,7 +27,7 @@ namespace AirTrafficSimForms
             if (txtSafetyDistance.Text == "" ||
                 txtCycleTime.Text == "")
             {
-                MessageBox.Show("All fields must be completed.");
+                new GameMessageForm().ShowError("All fields must be completed.");
                 return;
             }
 
@@ -40,14 +40,14 @@ namespace AirTrafficSimForms
                     double.IsNaN(cycleTime) || double.IsInfinity(cycleTime) ||
                     safetyDistance <= 0 || cycleTime <= 0)
                 {
-                    MessageBox.Show("Values must be greater than zero.");
+                    new GameMessageForm().ShowError("Values must be greater than zero.");
                     return;
                 }
 
                 SafetyDistance = safetyDistance;
                 CycleTime = cycleTime;
 
-                MessageBox.Show("Parameters loaded correctly.");
+                new GameMessageForm().ShowSuccess("Parameters loaded correctly.");
 
                 txtSafetyDistance.Clear();
                 txtCycleTime.Clear();
@@ -56,7 +56,7 @@ namespace AirTrafficSimForms
             }
             catch
             {
-                MessageBox.Show("The numerical data are not correct.");
+                new GameMessageForm().ShowError("The numerical data are not correct.");
             }
         }
 
