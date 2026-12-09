@@ -85,5 +85,126 @@ namespace UserDatabase
             else
                 return false;
         }
+
+        // Returns the information of a company given its name.
+        // Returns null if a database error occurs.
+        public DataTable GetCompany(string name)
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+
+                string sql = "SELECT * FROM companies WHERE name = '" + name + "'";
+
+                SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, cnx);
+
+                adp.Fill(dt);
+
+                return dt;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+
+        // Returns the information of all companies.
+        // Returns null if a database error occurs.
+        public DataTable GetAllCompanies()
+        {
+            try
+            {
+                DataTable dt = new DataTable();
+
+                string sql = "SELECT * FROM companies";
+
+                SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, cnx);
+
+                adp.Fill(dt);
+
+                return dt;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+
+        // Adds a new company to the database.
+        // Returns true if the company is added successfully.
+        public bool AddCompany(string name, string phone, string email)
+        {
+            try
+            {
+                DataTable dt = GetCompany(name);
+
+                if (dt == null || dt.Rows.Count > 0)
+                {
+                    return false;
+                }
+                else
+                {
+                    string sql = "INSERT INTO companies VALUES ('"
+                        + name + "', '" + phone + "', '" + email + "')";
+
+                    SQLiteCommand cmd = new SQLiteCommand(sql, cnx);
+
+                    int rows = cmd.ExecuteNonQuery();
+
+                    if (rows == 1)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+
+        // Deletes a company given its name.
+        // Returns true if the company is deleted successfully.
+        public bool DeleteCompany(string name)
+        {
+            try
+            {
+                DataTable dt = GetCompany(name);
+
+                if (dt == null || dt.Rows.Count == 0)
+                {
+                    return false;
+                }
+                else
+                {
+                    string sql = "DELETE FROM companies WHERE name = '" + name + "'";
+
+                    SQLiteCommand cmd = new SQLiteCommand(sql, cnx);
+
+                    int rows = cmd.ExecuteNonQuery();
+
+                    if (rows == 1)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
     }
 }

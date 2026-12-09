@@ -163,5 +163,11 @@ namespace AirTrafficSimForms
 
             changesForm.ShowDialog();
         }
+
+        private void companiesButton_Click(object sender, EventArgs e)
+        {
+            Companies form = new Companies();
+            form.ShowDialog();
+        }
     }
 }
