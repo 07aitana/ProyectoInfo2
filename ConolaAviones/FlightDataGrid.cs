@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FlightLib;
+using UserDatabase;
 
 namespace AirTrafficSimForms
 {
@@ -32,7 +33,7 @@ namespace AirTrafficSimForms
         {
             vuelosGrid.AllowUserToAddRows = false;
 
-            vuelosGrid.ColumnCount = 6;
+            vuelosGrid.ColumnCount = 8;
             vuelosGrid.RowCount = flightPlans.GetFlightCount();
 
             vuelosGrid.Columns[0].HeaderText = "Id";
@@ -41,6 +42,10 @@ namespace AirTrafficSimForms
             vuelosGrid.Columns[3].HeaderText = "X";
             vuelosGrid.Columns[4].HeaderText = "Y";
             vuelosGrid.Columns[5].HeaderText = "Level";
+            vuelosGrid.Columns[6].HeaderText = "Airline phone";
+            vuelosGrid.Columns[7].HeaderText = "Airline email";
+
+            GestionUsuarios db = new GestionUsuarios();
 
             for (int i = 0; i < flightPlans.GetFlightCount(); i++)
             {
@@ -52,6 +57,18 @@ namespace AirTrafficSimForms
                 vuelosGrid.Rows[i].Cells[3].Value = flight.GetCurrentPosition().GetX().ToString("F2");
                 vuelosGrid.Rows[i].Cells[4].Value = flight.GetCurrentPosition().GetY().ToString("F2");
                 vuelosGrid.Rows[i].Cells[5].Value = flight.GetLevel();
+                DataRow contact = db.ReadCompanyContact(flight.GetAirline());
+
+                if (contact == null)
+                {
+                    vuelosGrid.Rows[i].Cells[6].Value = "Unknown";
+                    vuelosGrid.Rows[i].Cells[7].Value = "Unknown";
+                }
+                else
+                {
+                    vuelosGrid.Rows[i].Cells[6].Value = contact["phone"];
+                    vuelosGrid.Rows[i].Cells[7].Value = contact["email"];
+                }
             }
 
             vuelosGrid.ClearSelection();

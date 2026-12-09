@@ -131,6 +131,35 @@ namespace UserDatabase
             }
         }
 
+        // Busca el contacto por nombre. Devuelve null si la compañía no se encuentra.
+        public DataRow ReadCompanyContact(string name)
+        {
+            bool connectionOpened = false;
+
+            try
+            {
+                connectionOpened = OpenConnection();
+
+                if (!connectionOpened)
+                    return null;
+
+                DataTable companies = GetCompany(name);
+
+                if (companies == null || companies.Rows.Count == 0)
+                    return null;
+
+                return companies.Rows[0];
+            }
+            catch (SQLiteException)
+            {
+                return null;
+            }
+            finally
+            {
+                if (connectionOpened)
+                    CloseConnection();
+            }
+        }
 
         // Adds a new company to the database.
         // Returns true if the company is added successfully.

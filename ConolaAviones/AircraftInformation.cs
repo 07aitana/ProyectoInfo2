@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FlightLib;
+using UserDatabase;
 
 namespace AirTrafficSimForms
 {
@@ -40,7 +41,7 @@ namespace AirTrafficSimForms
             dataGridView1.AllowUserToAddRows = false;
 
             dataGridView1.ColumnCount = 2;
-            dataGridView1.RowCount = 8;
+            dataGridView1.RowCount = 10;
 
             dataGridView1.Columns[0].HeaderText = "Field";
             dataGridView1.Columns[1].HeaderText = "Value";
@@ -68,6 +69,23 @@ namespace AirTrafficSimForms
 
             dataGridView1.Rows[7].Cells[0].Value = "Flight Level (FL)";
             dataGridView1.Rows[7].Cells[1].Value = flight.GetLevel();
+
+            GestionUsuarios db = new GestionUsuarios();
+            DataRow contact = db.ReadCompanyContact(flight.GetAirline());
+
+            dataGridView1.Rows[8].Cells[0].Value = "Airline phone";
+            dataGridView1.Rows[9].Cells[0].Value = "Airline email";
+
+            if (contact == null)
+            {
+                dataGridView1.Rows[8].Cells[1].Value = "Unknown";
+                dataGridView1.Rows[9].Cells[1].Value = "Unknown";
+            }
+            else
+            {
+                dataGridView1.Rows[8].Cells[1].Value = contact["phone"];
+                dataGridView1.Rows[9].Cells[1].Value = contact["email"];
+            }
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.ReadOnly = true;
