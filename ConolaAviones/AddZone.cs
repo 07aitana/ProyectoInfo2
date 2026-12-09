@@ -11,6 +11,9 @@ using FlightLib;
 
 namespace AirTrafficSimForms
 {
+    // =====================================================================
+    // [EXTRA] Restricted zones (Emma). Not part of the compulsory V3.
+    // =====================================================================
     public partial class AddZoneForm : Form
     {
         ZoneList zones;
@@ -34,6 +37,8 @@ namespace AirTrafficSimForms
                 double x = Convert.ToDouble(XBox.Text);
                 double y = Convert.ToDouble(YBox.Text);
                 double radius = Convert.ToDouble(RadiusBox.Text);
+                int minLevel = Convert.ToInt32(MinLevelBox.Text);
+                int maxLevel = Convert.ToInt32(MaxLevelBox.Text);
 
                 if (name == "" || name.Contains(" "))
                 {
@@ -47,7 +52,13 @@ namespace AirTrafficSimForms
                     return;
                 }
 
-                Zone newZone = new Zone(name, x, y, radius);
+                if (minLevel < 0 || maxLevel > 600 || minLevel >= maxLevel)
+                {
+                    MessageBox.Show("The levels must be between 0 and 600, and the lowest smaller than the highest\n(for example from 100 to 250).");
+                    return;
+                }
+
+                Zone newZone = new Zone(name, x, y, radius, minLevel, maxLevel);
                 bool added = zones.AddZone(newZone);
 
                 if (!added)
@@ -61,10 +72,12 @@ namespace AirTrafficSimForms
                 XBox.Clear();
                 YBox.Clear();
                 RadiusBox.Clear();
+                MinLevelBox.Clear();
+                MaxLevelBox.Clear();
             }
             catch (Exception)
             {
-                MessageBox.Show("Error adding the zone. X, Y and the radius must be numbers.");
+                MessageBox.Show("Error adding the zone. X, Y and the radius must be numbers, and the levels whole numbers.");
             }
         }
 
@@ -75,6 +88,8 @@ namespace AirTrafficSimForms
             XBox.Text = "200";
             YBox.Text = "250";
             RadiusBox.Text = "25";
+            MinLevelBox.Text = "100";
+            MaxLevelBox.Text = "250";
         }
 
         private void CloseBtn_Click(object sender, EventArgs e)

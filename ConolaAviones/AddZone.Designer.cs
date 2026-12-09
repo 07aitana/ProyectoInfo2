@@ -32,6 +32,10 @@
             this.RadiusBox = new System.Windows.Forms.TextBox();
             this.XBox = new System.Windows.Forms.TextBox();
             this.YBox = new System.Windows.Forms.TextBox();
+            this.MinLevelBox = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.MaxLevelBox = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -80,6 +84,44 @@
             this.YBox.Name = "YBox";
             this.YBox.Size = new System.Drawing.Size(300, 32);
             this.YBox.TabIndex = 3;
+            // 
+            // MinLevelBox
+            // 
+            this.MinLevelBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.MinLevelBox.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.MinLevelBox.Location = new System.Drawing.Point(40, 286);
+            this.MinLevelBox.Name = "MinLevelBox";
+            this.MinLevelBox.Size = new System.Drawing.Size(300, 32);
+            this.MinLevelBox.TabIndex = 4;
+            // 
+            // MaxLevelBox
+            // 
+            this.MaxLevelBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.MaxLevelBox.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.MaxLevelBox.Location = new System.Drawing.Point(380, 286);
+            this.MaxLevelBox.Name = "MaxLevelBox";
+            this.MaxLevelBox.Size = new System.Drawing.Size(300, 32);
+            this.MaxLevelBox.TabIndex = 5;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.DimGray;
+            this.label6.Location = new System.Drawing.Point(380, 263);
+            this.label6.Name = "label6";
+            this.label6.TabIndex = 13;
+            this.label6.Text = "Highest forbidden level (e.g. 250)";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.DimGray;
+            this.label5.Location = new System.Drawing.Point(40, 263);
+            this.label5.Name = "label5";
+            this.label5.TabIndex = 12;
+            this.label5.Text = "Lowest forbidden level (e.g. 100)";
             // 
             // label1
             // 
@@ -130,10 +172,10 @@
             this.AddZoneBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.AddZoneBtn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.AddZoneBtn.ForeColor = System.Drawing.Color.White;
-            this.AddZoneBtn.Location = new System.Drawing.Point(40, 277);
+            this.AddZoneBtn.Location = new System.Drawing.Point(40, 351);
             this.AddZoneBtn.Name = "AddZoneBtn";
             this.AddZoneBtn.Size = new System.Drawing.Size(200, 40);
-            this.AddZoneBtn.TabIndex = 4;
+            this.AddZoneBtn.TabIndex = 6;
             this.AddZoneBtn.Text = "Add Zone";
             this.AddZoneBtn.UseVisualStyleBackColor = false;
             this.AddZoneBtn.Click += new System.EventHandler(this.AddZoneBtn_Click);
@@ -147,10 +189,10 @@
             this.AutoFillBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.AutoFillBtn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.AutoFillBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.AutoFillBtn.Location = new System.Drawing.Point(260, 277);
+            this.AutoFillBtn.Location = new System.Drawing.Point(260, 351);
             this.AutoFillBtn.Name = "AutoFillBtn";
             this.AutoFillBtn.Size = new System.Drawing.Size(200, 40);
-            this.AutoFillBtn.TabIndex = 5;
+            this.AutoFillBtn.TabIndex = 7;
             this.AutoFillBtn.Text = "Autofill";
             this.AutoFillBtn.UseVisualStyleBackColor = false;
             this.AutoFillBtn.Click += new System.EventHandler(this.AutoFillBtn_Click);
@@ -164,10 +206,10 @@
             this.CloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.CloseBtn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.CloseBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.CloseBtn.Location = new System.Drawing.Point(480, 277);
+            this.CloseBtn.Location = new System.Drawing.Point(480, 351);
             this.CloseBtn.Name = "CloseBtn";
             this.CloseBtn.Size = new System.Drawing.Size(200, 40);
-            this.CloseBtn.TabIndex = 6;
+            this.CloseBtn.TabIndex = 8;
             this.CloseBtn.Text = "Close";
             this.CloseBtn.UseVisualStyleBackColor = false;
             this.CloseBtn.Click += new System.EventHandler(this.CloseBtn_Click);
@@ -212,14 +254,18 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.CloseBtn;
-            this.ClientSize = new System.Drawing.Size(720, 347);
+            this.ClientSize = new System.Drawing.Size(720, 421);
             this.Controls.Add(this.CloseBtn);
             this.Controls.Add(this.AutoFillBtn);
             this.Controls.Add(this.AddZoneBtn);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.MaxLevelBox);
+            this.Controls.Add(this.MinLevelBox);
             this.Controls.Add(this.YBox);
             this.Controls.Add(this.XBox);
             this.Controls.Add(this.RadiusBox);
@@ -244,6 +290,10 @@
         private System.Windows.Forms.TextBox RadiusBox;
         private System.Windows.Forms.TextBox XBox;
         private System.Windows.Forms.TextBox YBox;
+        private System.Windows.Forms.TextBox MinLevelBox;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox MaxLevelBox;
+        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;

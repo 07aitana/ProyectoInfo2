@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.panelAirspace = new System.Windows.Forms.Panel();
+            this.panelAirspace = new System.Windows.Forms.PictureBox();
             this.btnmove = new System.Windows.Forms.Button();
             this.btnStart = new System.Windows.Forms.Button();
             this.btnStop = new System.Windows.Forms.Button();
@@ -50,6 +50,7 @@
             this.labelSeparation = new System.Windows.Forms.Label();
             this.txtSeparation = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            ((System.ComponentModel.ISupportInitialize)(this.panelAirspace)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.panelHeader.SuspendLayout();
@@ -63,6 +64,7 @@
             this.panelAirspace.Name = "panelAirspace";
             this.panelAirspace.Size = new System.Drawing.Size(600, 688);
             this.panelAirspace.TabIndex = 0;
+            this.panelAirspace.TabStop = false;
             this.panelAirspace.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAirspace_Paint);
             this.panelAirspace.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelAirspace_MouseClick);
             // 
@@ -360,6 +362,7 @@
             this.Name = "SimulationForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AirTrafficSim - Simulation";
+            ((System.ComponentModel.ISupportInitialize)(this.panelAirspace)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.panelHeader.ResumeLayout(false);
@@ -371,7 +374,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panelAirspace;
         private System.Windows.Forms.Button btnmove;
         private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.Button btnStop;
@@ -392,5 +394,6 @@
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label labelSeparation;
         private System.Windows.Forms.TextBox txtSeparation;
+        private System.Windows.Forms.PictureBox panelAirspace;
     }
 }

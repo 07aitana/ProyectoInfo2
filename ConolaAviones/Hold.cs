@@ -11,17 +11,18 @@ using FlightLib;
 
 namespace AirTrafficSimForms
 {
+    // =====================================================================
+    // [EXTRA] Hold (Emma). Not part of the compulsory V3.
+    // =====================================================================
     public partial class HoldForm : Form
     {
-        FlightPlanList flightPlans; // flights of the simulation
+        FlightPlanList flightPlans;
 
-        // Sets up the form for putting a flight on hold.
         public HoldForm()
         {
             InitializeComponent();
         }
 
-        // Uses flightPlans as the list where the flight to hold is searched.
         public void SetFlightPlans(FlightPlanList flightPlans)
         {
             this.flightPlans = flightPlans;

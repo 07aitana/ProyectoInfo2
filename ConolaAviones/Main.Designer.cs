@@ -38,6 +38,8 @@
             this.label7 = new System.Windows.Forms.Label();
             this.AddZoneBtn = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
+            this.TrainingBtn = new System.Windows.Forms.Button();
+            this.label10 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -305,12 +307,46 @@
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label9.Click += new System.EventHandler(this.SpeedChangesBtn_Click);
             // 
+            // TrainingBtn
+            // 
+            this.TrainingBtn.BackColor = System.Drawing.Color.White;
+            this.TrainingBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.TrainingBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
+            this.TrainingBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.TrainingBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.TrainingBtn.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.TrainingBtn.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.TrainingBtn.Location = new System.Drawing.Point(272, 350);
+            this.TrainingBtn.Name = "TrainingBtn";
+            this.TrainingBtn.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.TrainingBtn.Size = new System.Drawing.Size(212, 80);
+            this.TrainingBtn.TabIndex = 19;
+            this.TrainingBtn.Text = "Training";
+            this.TrainingBtn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.TrainingBtn.UseVisualStyleBackColor = false;
+            this.TrainingBtn.Click += new System.EventHandler(this.TrainingBtn_Click);
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.White;
+            this.label10.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label10.ForeColor = System.Drawing.Color.Gray;
+            this.label10.Location = new System.Drawing.Point(274, 396);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(208, 25);
+            this.label10.TabIndex = 20;
+            this.label10.Text = "Play as a controller";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label10.Click += new System.EventHandler(this.TrainingBtn_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(760, 470);
+            this.Controls.Add(this.label10);
+            this.Controls.Add(this.TrainingBtn);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.SpeedChangesBtn);
             this.Controls.Add(this.label8);
@@ -358,6 +394,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Button SpeedChangesBtn;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Button TrainingBtn;
+        private System.Windows.Forms.Label label10;
     }
 }
-

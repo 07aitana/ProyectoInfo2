@@ -12,9 +12,8 @@ namespace FlightLib
         List<FlightPlan> flightPlans = new List<FlightPlan>();
         List<SpeedChange> speedChanges = new List<SpeedChange>();
         Stack<List<Position>> positionHistory = new Stack<List<Position>>(); // one list of positions per simulation step
-        Stack<List<int>> holdHistory = new Stack<List<int>>();
 
-        string arrivalReport = ""; // landing order written by SequenceArrivals
+        string arrivalReport = ""; // [EXTRA sequencer (Paula)]
 
         // Adds flight p, clears the undo history and returns 0.
         public int AddFlight(FlightPlan p)
@@ -71,7 +70,7 @@ namespace FlightLib
                     p.GetSpeed(),
                     p.GetLevel());
 
-                nuevo.SetHoldCycles(p.GetHoldCycles());
+                nuevo.SetHoldCycles(p.GetHoldCycles()); // [EXTRA hold]
 
                 copy.AddFlight(nuevo);
             }
@@ -109,20 +108,17 @@ namespace FlightLib
             }
         }
 
-
         // Adds a speed or flight level change to the list.
         public void AddSpeedChange(SpeedChange change)
         {
             speedChanges.Add(change);
         }
 
-
         // Returns the list of speed and flight level changes.
         public List<SpeedChange> GetSpeedChanges()
         {
             return speedChanges;
         }
-
 
         // Returns the number of flights in the list.
         public int GetFlightCount()
@@ -145,18 +141,16 @@ namespace FlightLib
                 return;
             }
 
-            // Save a copy of every flight's position and holding as one step, so it can be undone
+            // Save a copy of every flight's position as one step, so it can be undone
             List<Position> step = new List<Position>();
-            List<int> holdStep = new List<int>();
             for (int k = 0; k < flightPlans.Count; k++)
             {
                 double x = flightPlans[k].GetCurrentPosition().GetX();
                 double y = flightPlans[k].GetCurrentPosition().GetY();
                 step.Add(new Position(x, y));
-                holdStep.Add(flightPlans[k].GetHoldCycles());
             }
             positionHistory.Push(step);
-            holdHistory.Push(holdStep);                     
+            SaveHolds(); // [EXTRA hold]
 
             // Move every flight (FlightPlan.Advance already does nothing if the flight has arrived)
             for (int i = 0; i < flightPlans.Count; i++)
@@ -305,7 +299,7 @@ namespace FlightLib
                 flightPlans[i].Reset();
             }
             positionHistory.Clear();
-            holdHistory.Clear();
+            holdHistory.Clear(); // [EXTRA hold]
         }
 
         // Returns true if it puts the flights back where they were before the last step.
@@ -316,14 +310,13 @@ namespace FlightLib
                 return false;
             }
 
-            // Take the last saved step and hold and give each flight its position and hold back
+            // Take the last saved step and give each flight its position back
             List<Position> step = positionHistory.Pop();
-            List<int> holds = holdHistory.Pop();
             for (int i = 0; i < flightPlans.Count; i++)
             {
                 flightPlans[i].SetCurrentPosition(step[i]);
-                flightPlans[i].SetHoldCycles(holds[i]);
             }
+            RestoreHolds(); // [EXTRA hold]
             return true;
         }
 
@@ -396,7 +389,6 @@ namespace FlightLib
             return !HasPredictedConflicts(safetyDistance);
         }
 
-
         // Returns true if any two flights are closer than safetyDistance (km) right now.
         public bool HasCurrentConflicts(double safetyDistance)
         {
@@ -414,27 +406,12 @@ namespace FlightLib
             return false;
         }
 
-        // Returns one line for each flight that is inside a restricted zone,
-        // or "" if no flight is inside any zone.
-        public string CheckZones(ZoneList zones)
-        {
-            string message = "";
+        // #####################################################################################
+        // #  [EXTRA] FUNCTIONALITIES THAT ARE NOT PART OF THE COMPULSORY V3                   #
+        // #  Sequencer (Paula), hold and zones (Emma). You can ignore them in a V3 exam.      #
+        // #####################################################################################
 
-            for (int i = 0; i < flightPlans.Count; ++i)
-            {
-                for (int j = 0; j < zones.GetZoneCount(); ++j)
-                {
-                    if (zones.GetZone(j).IsInside(flightPlans[i].GetCurrentPosition()) == true)
-                    {
-                        message += flightPlans[i].GetId() + " is inside " + zones.GetZone(j).GetName() + "\n";
-                    }
-                }
-            }
-
-            return message;
-        }
-
-        // ---------------- Arrival sequencer ----------------
+        // ---------------- [EXTRA] Arrival sequencer (Paula) ----------------
 
         // Returns the minutes flight p still needs to reach its destination at its current speed.
         private double MinutesToArrival(FlightPlan p)
@@ -484,7 +461,7 @@ namespace FlightLib
         {
             bool changed = false;
             arrivalReport = "";
-            List<FlightPlan> grouped = new List<FlightPlan>(); // flights already put in a group
+            List<FlightPlan> grouped = new List<FlightPlan>();
 
             for (int i = 0; i < flightPlans.Count; i++)
             {
@@ -550,10 +527,38 @@ namespace FlightLib
             return changed;
         }
 
-        // Returns the landing order written by the last call to SequenceArrivals.
         public string GetArrivalReport()
         {
             return arrivalReport;
+        }
+
+        // ===== [EXTRA] Hold (Emma) =====
+
+        Stack<List<int>> holdHistory = new Stack<List<int>>();
+
+        // Saves the hold cycles of every flight (called by Advance, like the positions).
+        private void SaveHolds()
+        {
+            List<int> holdStep = new List<int>();
+            for (int k = 0; k < flightPlans.Count; k++)
+            {
+                holdStep.Add(flightPlans[k].GetHoldCycles());
+            }
+            holdHistory.Push(holdStep);
+        }
+
+        // Gives back the hold cycles of the last step (called by UndoLastStep).
+        private void RestoreHolds()
+        {
+            if (holdHistory.Count == 0)
+            {
+                return;
+            }
+            List<int> holds = holdHistory.Pop();
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                flightPlans[i].SetHoldCycles(holds[i]);
+            }
         }
 
         // Simulates a copy of the flights cycle by cycle (holds included) and returns true
@@ -580,7 +585,6 @@ namespace FlightLib
         // -2 if the flight has already arrived and -3 if cycles is not between 1 and 10.
         public int HoldFlight(string id, int cycles)
         {
-            // A plane cannot wait forever (fuel), so the hold is limited to 10 cycles
             if (cycles < 1 || cycles > 10)
             {
                 return -3;
@@ -599,6 +603,110 @@ namespace FlightLib
 
             flight.SetHoldCycles(cycles);
             return 0;
+        }
+
+        // ===== [EXTRA] Restricted zones (Emma) =====
+
+        // Returns one line for each flight that is inside a restricted zone right now
+        // (inside the circle and at a forbidden level), or "" if there is none.
+        public string CheckZones(ZoneList zones)
+        {
+            string message = "";
+
+            for (int i = 0; i < flightPlans.Count; ++i)
+            {
+                for (int j = 0; j < zones.GetZoneCount(); ++j)
+                {
+                    if (!flightPlans[i].HasArrived() && zones.GetZone(j).Affects(flightPlans[i]))
+                    {
+                        message += flightPlans[i].GetId() + " (FL" + flightPlans[i].GetLevel() + ") is inside "
+                            + zones.GetZone(j).GetName() + " (" + zones.GetZone(j).GetLevelsText() + ")\n";
+                    }
+                }
+            }
+
+            return message;
+        }
+
+
+        // Simulates a copy of the flights with flight i at the given level and returns the index of the
+        // first zone flight i enters before arriving, or -1 if it does not enter any zone.
+        private int FirstZoneEntered(int i, int level, ZoneList zones, double cycleTime)
+        {
+            // A copy, so the real flights do not move. The copy keeps the same order of flights.
+            FlightPlanList test = this.Copy();
+            test.flightPlans[i].SetLevel(level);
+
+            while (!test.flightPlans[i].HasArrived())
+            {
+                for (int j = 0; j < zones.GetZoneCount(); j++)
+                {
+                    if (zones.GetZone(j).Affects(test.flightPlans[i]))
+                    {
+                        return j;
+                    }
+                }
+                test.Advance(cycleTime);
+            }
+            return -1;
+        }
+
+        // Returns one line for each flight that will enter a zone, or "" if none will.
+        public string GetZoneWarnings(ZoneList zones, double cycleTime)
+        {
+            string message = "";
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                int j = FirstZoneEntered(i, flightPlans[i].GetLevel(), zones, cycleTime);
+                if (j != -1)
+                {
+                    message += flightPlans[i].GetId() + " (FL" + flightPlans[i].GetLevel() + ") will enter "
+                        + zones.GetZone(j).GetName() + " (" + zones.GetZone(j).GetLevelsText() + ")\n";
+                }
+            }
+            return message;
+        }
+
+        // Moves every flight that would enter a zone to the closest free level (10 above or below a zone).
+        // Returns how many flights have been moved.
+        public int MoveOutOfZones(ZoneList zones, double cycleTime)
+        {
+            int moved = 0;
+            for (int i = 0; i < flightPlans.Count; i++)
+            {
+                int oldLevel = flightPlans[i].GetLevel();
+                if (FirstZoneEntered(i, oldLevel, zones, cycleTime) != -1)
+                {
+                    int bestLevel = -1;
+                    for (int j = 0; j < zones.GetZoneCount(); j++)
+                    {
+                        int above = zones.GetZone(j).GetMaxLevel() + 10;
+                        int below = zones.GetZone(j).GetMinLevel() - 10;
+
+                        if (FirstZoneEntered(i, above, zones, cycleTime) == -1
+                            && (bestLevel == -1 || Math.Abs(above - oldLevel) < Math.Abs(bestLevel - oldLevel)))
+                        {
+                            bestLevel = above;
+                        }
+                        if (below >= 10 && FirstZoneEntered(i, below, zones, cycleTime) == -1
+                            && (bestLevel == -1 || Math.Abs(below - oldLevel) < Math.Abs(bestLevel - oldLevel)))
+                        {
+                            bestLevel = below;
+                        }
+                    }
+
+                    if (bestLevel != -1)
+                    {
+                        // Saved in the V3 list of changes
+                        FlightPlan flight = flightPlans[i];
+                        AddSpeedChange(new SpeedChange(flight.GetId(), flight.GetAirline(),
+                            flight.GetSpeed(), flight.GetSpeed(), oldLevel, bestLevel));
+                        flight.SetLevel(bestLevel);
+                        moved++;
+                    }
+                }
+            }
+            return moved;
         }
     }
 }

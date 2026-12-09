@@ -9,9 +9,9 @@ namespace FlightLib
 {
     public class ZoneList
     {
-        List<Zone> zones = new List<Zone>(); // restricted zones of the airspace
+        List<Zone> zones = new List<Zone>();
 
-        // Adds zone z to the list.
+        // Adds zone z if its name is new. Returns false if the name already exists.
         public bool AddZone(Zone z)
         {
             bool found = false;
@@ -41,15 +41,13 @@ namespace FlightLib
             return zones[i];
         }
 
-        // Returns how many zones there are in the list.
         public int GetZoneCount()
         {
             return zones.Count;
         }
 
-        // Reads the zones from the text file filePath (one zone per line: Name X Y Radius).
-        // Returns 0 if it went well, -1 if the file does not exist, -2 if it has no zones,
-        // -3 if a line is wrong and -4 if two zones have the same name. If there is an error, no zones are loaded.
+        // Reads the zones of filePath (each line: Name X Y Radius MinLevel MaxLevel).
+        // Returns 0 OK, -1 no file, -2 no zones, -3 wrong line, -4 repeated name. If there is an error, nothing is loaded.
         public int LoadZones(string filePath)
         {
             if (!File.Exists(filePath))
@@ -69,7 +67,7 @@ namespace FlightLib
                 {
                     string[] fields = linea.Split();
 
-                    if (fields.Length != 4)
+                    if (fields.Length != 6)
                     {
                         result = -3;
                     }
@@ -80,9 +78,11 @@ namespace FlightLib
                             Zone z = new Zone(fields[0],
                                 Convert.ToDouble(fields[1]),
                                 Convert.ToDouble(fields[2]),
-                                Convert.ToDouble(fields[3]));
+                                Convert.ToDouble(fields[3]),
+                                Convert.ToInt32(fields[4]),
+                                Convert.ToInt32(fields[5]));
 
-                            if (z.GetRadius() <= 0)
+                            if (z.GetRadius() <= 0 || z.GetMinLevel() < 0 || z.GetMinLevel() >= z.GetMaxLevel())
                             {
                                 result = -3;
                             }
