@@ -79,15 +79,18 @@ namespace UserDatabase
             }
         }
 
-        // Returns the ten highest scores, or null if the database query fails.
+        // Returns the best score per player for the top ten players, or null on error.
         public DataTable GetRanking()
         {
             try
             {
                 EnsureScoresTable();
 
-                string sql = "SELECT username, points, date FROM scores "
-                    + "ORDER BY points DESC, rowid ASC LIMIT 10";
+                string sql = "SELECT score.username, score.points, score.date FROM scores AS score "
+                    + "WHERE score.rowid = (SELECT attempt.rowid FROM scores AS attempt "
+                    + "WHERE attempt.username = score.username "
+                    + "ORDER BY attempt.points DESC, attempt.rowid ASC LIMIT 1) "
+                    + "ORDER BY score.points DESC, score.rowid ASC LIMIT 10";
 
                 DataTable ranking = new DataTable();
 
