@@ -28,138 +28,115 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle alternateStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.rankingGrid = new System.Windows.Forms.DataGridView();
-            this.panelHeader = new System.Windows.Forms.Panel();
-            this.labelTitle = new System.Windows.Forms.Label();
-            this.labelSubtitle = new System.Windows.Forms.Label();
             this.CloseBtn = new System.Windows.Forms.Button();
             this.statusLabel = new System.Windows.Forms.Label();
+            this.timerShine = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.rankingGrid)).BeginInit();
-            this.panelHeader.SuspendLayout();
             this.SuspendLayout();
             //
             // rankingGrid
             //
             this.rankingGrid.AllowUserToAddRows = false;
             this.rankingGrid.AllowUserToResizeRows = false;
-            alternateStyle.BackColor = System.Drawing.Color.AliceBlue;
+            alternateStyle.BackColor = System.Drawing.Color.FromArgb(30, 24, 48);
             this.rankingGrid.AlternatingRowsDefaultCellStyle = alternateStyle;
             this.rankingGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.rankingGrid.BackgroundColor = System.Drawing.Color.White;
-            this.rankingGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.rankingGrid.BackgroundColor = System.Drawing.Color.FromArgb(18, 14, 32);
+            this.rankingGrid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.rankingGrid.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.rankingGrid.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            headerStyle.BackColor = System.Drawing.Color.MidnightBlue;
-            headerStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            headerStyle.ForeColor = System.Drawing.Color.White;
-            headerStyle.SelectionBackColor = System.Drawing.Color.MidnightBlue;
-            headerStyle.SelectionForeColor = System.Drawing.Color.White;
+            headerStyle.BackColor = System.Drawing.Color.FromArgb(212, 160, 23);
+            headerStyle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            headerStyle.ForeColor = System.Drawing.Color.FromArgb(25, 15, 0);
+            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(212, 160, 23);
+            headerStyle.SelectionForeColor = System.Drawing.Color.FromArgb(25, 15, 0);
             this.rankingGrid.ColumnHeadersDefaultCellStyle = headerStyle;
             this.rankingGrid.ColumnHeadersHeight = 36;
             this.rankingGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            cellStyle.BackColor = System.Drawing.Color.White;
-            cellStyle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            cellStyle.ForeColor = System.Drawing.Color.MidnightBlue;
-            cellStyle.SelectionBackColor = System.Drawing.Color.LightSteelBlue;
-            cellStyle.SelectionForeColor = System.Drawing.Color.MidnightBlue;
+            cellStyle.BackColor = System.Drawing.Color.FromArgb(22, 18, 38);
+            cellStyle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            cellStyle.ForeColor = System.Drawing.Color.Gainsboro;
+            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(70, 55, 20);
+            cellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.rankingGrid.DefaultCellStyle = cellStyle;
             this.rankingGrid.EnableHeadersVisualStyles = false;
-            this.rankingGrid.GridColor = System.Drawing.Color.LightSteelBlue;
-            this.rankingGrid.Location = new System.Drawing.Point(20, 95);
+            this.rankingGrid.GridColor = System.Drawing.Color.FromArgb(80, 62, 20);
+            this.rankingGrid.Location = new System.Drawing.Point(20, 345);
             this.rankingGrid.MultiSelect = false;
             this.rankingGrid.Name = "rankingGrid";
             this.rankingGrid.ReadOnly = true;
             this.rankingGrid.RowHeadersVisible = false;
             this.rankingGrid.RowTemplate.Height = 30;
+            this.rankingGrid.ScrollBars = System.Windows.Forms.ScrollBars.None;
             this.rankingGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.rankingGrid.Size = new System.Drawing.Size(560, 350);
+            this.rankingGrid.Size = new System.Drawing.Size(600, 340);
             this.rankingGrid.TabIndex = 0;
-            //
-            // labelTitle
-            //
-            this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.labelTitle.ForeColor = System.Drawing.Color.White;
-            this.labelTitle.Location = new System.Drawing.Point(0, 12);
-            this.labelTitle.Name = "labelTitle";
-            this.labelTitle.Size = new System.Drawing.Size(600, 36);
-            this.labelTitle.TabIndex = 0;
-            this.labelTitle.Text = "Training ranking";
-            this.labelTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
-            // labelSubtitle
-            //
-            this.labelSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.labelSubtitle.ForeColor = System.Drawing.Color.LightSteelBlue;
-            this.labelSubtitle.Location = new System.Drawing.Point(0, 48);
-            this.labelSubtitle.Name = "labelSubtitle";
-            this.labelSubtitle.Size = new System.Drawing.Size(600, 24);
-            this.labelSubtitle.TabIndex = 1;
-            this.labelSubtitle.Text = "Top 10 Training scores";
-            this.labelSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
-            // panelHeader
-            //
-            this.panelHeader.BackColor = System.Drawing.Color.MidnightBlue;
-            this.panelHeader.Controls.Add(this.labelTitle);
-            this.panelHeader.Controls.Add(this.labelSubtitle);
-            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelHeader.Location = new System.Drawing.Point(0, 0);
-            this.panelHeader.Name = "panelHeader";
-            this.panelHeader.Size = new System.Drawing.Size(600, 80);
-            this.panelHeader.TabIndex = 2;
             //
             // CloseBtn
             //
-            this.CloseBtn.BackColor = System.Drawing.Color.White;
+            this.CloseBtn.BackColor = System.Drawing.Color.FromArgb(18, 14, 32);
             this.CloseBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.CloseBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CloseBtn.FlatAppearance.BorderColor = System.Drawing.Color.LightSteelBlue;
-            this.CloseBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.AliceBlue;
+            this.CloseBtn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(255, 200, 40);
+            this.CloseBtn.FlatAppearance.BorderSize = 2;
+            this.CloseBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(70, 55, 20);
             this.CloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CloseBtn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.CloseBtn.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.CloseBtn.Location = new System.Drawing.Point(460, 460);
+            this.CloseBtn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.CloseBtn.ForeColor = System.Drawing.Color.FromArgb(255, 200, 40);
+            this.CloseBtn.Location = new System.Drawing.Point(480, 700);
             this.CloseBtn.Name = "CloseBtn";
-            this.CloseBtn.Size = new System.Drawing.Size(120, 38);
-            this.CloseBtn.TabIndex = 3;
-            this.CloseBtn.Text = "Close";
+            this.CloseBtn.Size = new System.Drawing.Size(140, 40);
+            this.CloseBtn.TabIndex = 1;
+            this.CloseBtn.Text = "CLOSE";
             this.CloseBtn.UseVisualStyleBackColor = false;
             this.CloseBtn.Click += new System.EventHandler(this.CloseBtn_Click);
-
-            this.statusLabel.BackColor = System.Drawing.Color.White;
-            this.statusLabel.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.statusLabel.Location = new System.Drawing.Point(20, 139);
+            //
+            // statusLabel
+            //
+            this.statusLabel.BackColor = System.Drawing.Color.FromArgb(18, 14, 32);
+            this.statusLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.statusLabel.ForeColor = System.Drawing.Color.FromArgb(255, 200, 40);
+            this.statusLabel.Location = new System.Drawing.Point(21, 400);
             this.statusLabel.Name = "statusLabel";
-            this.statusLabel.Size = new System.Drawing.Size(560, 32);
+            this.statusLabel.Size = new System.Drawing.Size(598, 40);
+            this.statusLabel.TabIndex = 2;
             this.statusLabel.Text = "No scores yet.";
             this.statusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // timerShine
+            //
+            this.timerShine.Interval = 40;
+            this.timerShine.Tick += new System.EventHandler(this.timerShine_Tick);
             //
             // Ranking
             //
             this.AcceptButton = this.CloseBtn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.BackColor = System.Drawing.Color.FromArgb(10, 8, 22);
             this.CancelButton = this.CloseBtn;
-            this.ClientSize = new System.Drawing.Size(600, 515);
+            this.ClientSize = new System.Drawing.Size(640, 756);
             this.Controls.Add(this.CloseBtn);
             this.Controls.Add(this.statusLabel);
             this.Controls.Add(this.rankingGrid);
-            this.Controls.Add(this.panelHeader);
+            this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Ranking";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "AirTrafficSim - Training ranking";
+            this.Text = "AirTrafficSim - Hall of Fame";
             this.Load += new System.EventHandler(this.Ranking_Load);
+            this.Shown += new System.EventHandler(this.Ranking_Shown);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.Ranking_Paint);
             ((System.ComponentModel.ISupportInitialize)(this.rankingGrid)).EndInit();
-            this.panelHeader.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -167,10 +144,8 @@
         #endregion
 
         private System.Windows.Forms.DataGridView rankingGrid;
-        private System.Windows.Forms.Panel panelHeader;
-        private System.Windows.Forms.Label labelTitle;
-        private System.Windows.Forms.Label labelSubtitle;
         private System.Windows.Forms.Button CloseBtn;
         private System.Windows.Forms.Label statusLabel;
+        private System.Windows.Forms.Timer timerShine;
     }
 }
