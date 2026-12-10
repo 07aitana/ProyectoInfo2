@@ -1,2 +1,0 @@
-﻿Tempesta1 150 150 30 200 400
-ZonaMilitar 300 400 20 0 250

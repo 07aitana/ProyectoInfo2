@@ -5,7 +5,7 @@ VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightLib", "FlightLib\FlightLib.csproj", "{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirTrafficSimForms", "ConolaAviones\AirTrafficSimForms.csproj", "{A9D191FF-B8E5-46B1-BBEE-DB3E0C418DBC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirTrafficSimForms", "AirTrafficSimForms\AirTrafficSimForms.csproj", "{A9D191FF-B8E5-46B1-BBEE-DB3E0C418DBC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserDatabase", "UserDatabase\UserDatabase.csproj", "{630E9195-4A73-4F62-A8C9-9352EE01193F}"
 EndProject

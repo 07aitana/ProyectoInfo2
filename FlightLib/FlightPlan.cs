@@ -103,7 +103,7 @@ namespace FlightLib
         // Moves the flight for elapsedMinutes, stopping at its destination.
         public void Advance(double elapsedMinutes)
         {
-            double distancia = elapsedMinutes * this.velocity / 60;
+            double distance = elapsedMinutes * this.velocity / 60;
             if (HasArrived())
             {
                 return;
@@ -115,17 +115,17 @@ namespace FlightLib
                 return;
             }
 
-            double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX())
+            double hypotenuse = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX())
                 + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
-            double coseno = (finalPosition.GetX() - currentPosition.GetX()) / hipotenusa;
-            double seno = (finalPosition.GetY() - currentPosition.GetY()) / hipotenusa;
+            double cosine = (finalPosition.GetX() - currentPosition.GetX()) / hypotenuse;
+            double sine = (finalPosition.GetY() - currentPosition.GetY()) / hypotenuse;
 
-            double x = currentPosition.GetX() + distancia * coseno;
-            double y = currentPosition.GetY() + distancia * seno;
+            double x = currentPosition.GetX() + distance * cosine;
+            double y = currentPosition.GetY() + distance * sine;
 
             Position nextPosition = new Position(x, y);
 
-            if (currentPosition.DistanceTo(nextPosition) < hipotenusa)
+            if (currentPosition.DistanceTo(nextPosition) < hypotenuse)
                 currentPosition = nextPosition;
             else
                 currentPosition = finalPosition;
@@ -147,7 +147,7 @@ namespace FlightLib
         // [V3 change] A flight that has arrived has landed, so it cannot be in conflict.
         public bool IsInConflictWith(FlightPlan b, double safetyDistance)
         {
-            bool conflicto = false;
+            bool conflict = false;
 
             if (this.HasArrived() || b.HasArrived())
             {
@@ -158,11 +158,11 @@ namespace FlightLib
             {
                 if (this.DistanceTo(b) < safetyDistance)
                 {
-                    conflicto = true;
+                    conflict = true;
                 }
             }
 
-            return conflicto;
+            return conflict;
         }
 
         // Returns true if flight b will come closer than safetyDistance (km) at current speeds.
@@ -251,14 +251,14 @@ namespace FlightLib
         public void PrintToConsole()
         {
             Console.WriteLine("******************************");
-            Console.WriteLine("Datos del vuelo: ");
-            Console.WriteLine("Identificador: {0}", id);
-            Console.WriteLine("Compañía aérea: {0}", company);
+            Console.WriteLine("Flight details: ");
+            Console.WriteLine("ID: {0}", id);
+            Console.WriteLine("Airline: {0}", company);
 
-            Console.WriteLine("Velocidad: {0:F2}", velocity);
-            Console.WriteLine("Posición actual: ({0:F2},{1:F2})", currentPosition.GetX(), currentPosition.GetY());
+            Console.WriteLine("Speed: {0:F2}", velocity);
+            Console.WriteLine("Current position: ({0:F2},{1:F2})", currentPosition.GetX(), currentPosition.GetY());
             if (this.HasArrived())
-                Console.WriteLine("El vuelo ha llegado a su destino");
+                Console.WriteLine("The flight has arrived at its destination");
             Console.WriteLine("******************************");
         }
 

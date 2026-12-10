@@ -60,7 +60,7 @@ namespace FlightLib
             {
                 FlightPlan p = flightPlans[i];
 
-                FlightPlan nuevo = new FlightPlan(
+                FlightPlan copiedFlight = new FlightPlan(
                     p.GetId(),
                     p.GetAirline(),
                     p.GetCurrentPosition().GetX(),
@@ -70,9 +70,9 @@ namespace FlightLib
                     p.GetSpeed(),
                     p.GetLevel());
 
-                nuevo.SetHoldCycles(p.GetHoldCycles()); // [EXTRA hold]
+                copiedFlight.SetHoldCycles(p.GetHoldCycles()); // [EXTRA hold]
 
-                copy.AddFlight(nuevo);
+                copy.AddFlight(copiedFlight);
             }
 
             return copy;
@@ -184,13 +184,13 @@ namespace FlightLib
             int result = 0;
 
             StreamReader f = new StreamReader(filePath);
-            string linea = f.ReadLine();
+            string line = f.ReadLine();
 
-            while (linea != null && result == 0)
+            while (line != null && result == 0)
             {
-                if (!string.IsNullOrWhiteSpace(linea))
+                if (!string.IsNullOrWhiteSpace(line))
                 {
-                    string[] fields = linea.Split();
+                    string[] fields = line.Split();
 
                     if (fields.Length != 8)
                     {
@@ -242,7 +242,7 @@ namespace FlightLib
                         }
                     }
                 }
-                linea = f.ReadLine();
+                line = f.ReadLine();
             }
             f.Close();
 

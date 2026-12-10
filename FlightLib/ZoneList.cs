@@ -59,13 +59,13 @@ namespace FlightLib
             int result = 0;
 
             StreamReader r = new StreamReader(filePath);
-            string linea = r.ReadLine();
+            string line = r.ReadLine();
 
-            while (linea != null && result == 0)
+            while (line != null && result == 0)
             {
-                if (!string.IsNullOrWhiteSpace(linea))
+                if (!string.IsNullOrWhiteSpace(line))
                 {
-                    string[] fields = linea.Split();
+                    string[] fields = line.Split();
 
                     if (fields.Length != 6)
                     {
@@ -115,7 +115,7 @@ namespace FlightLib
                         }
                     }
                 }
-                linea = r.ReadLine();
+                line = r.ReadLine();
             }
             r.Close();
 
