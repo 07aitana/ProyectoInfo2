@@ -63,16 +63,19 @@ namespace AirTrafficSimForms
                 double oldSpeed = flight.GetSpeed();
                 int oldLevel = flight.GetLevel();
 
-                // Records the speed change.
-                SpeedChange change = new SpeedChange(
-                    flight.GetId(),
-                    flight.GetAirline(),
-                    oldSpeed,
-                    speed,
-                    oldLevel,
-                    oldLevel);
+                // Records the change only if the speed is different.
+                if (oldSpeed != speed)
+                {
+                    SpeedChange change = new SpeedChange(
+                        flight.GetId(),
+                        flight.GetAirline(),
+                        oldSpeed,
+                        speed,
+                        oldLevel,
+                        oldLevel);
 
-                flightPlans.AddSpeedChange(change);
+                    flightPlans.AddSpeedChange(change);
+                }
 
                 // Applies the new speed.
                 flight.SetSpeed(speed);

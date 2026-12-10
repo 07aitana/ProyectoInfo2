@@ -8,11 +8,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UserDatabase;
+using System.IO;
 
 namespace AirTrafficSimForms
 {
     public partial class SpeedChangesForm : Form
     {
+        List<SpeedChange> speedChanges;
         public SpeedChangesForm()
         {
             InitializeComponent();
@@ -21,6 +24,8 @@ namespace AirTrafficSimForms
         // Receives the changes and displays them in the table.
         public void SetSpeedChanges(List<SpeedChange> changes)
         {
+            speedChanges = changes;
+
             changesGrid.Columns.Clear();
             changesGrid.Rows.Clear();
 
@@ -42,6 +47,67 @@ namespace AirTrafficSimForms
                     change.GetNewSpeed(),
                     change.GetOldLevel(),
                     change.GetNewLevel());
+            }
+        }
+
+
+        // Exports the speed and flight level changes to a text file.
+        private void ExportBtn_Click(object sender, EventArgs e)
+        {
+            if (speedChanges == null || speedChanges.Count == 0)
+            {
+                MessageBox.Show("There are no changes to export.");
+                return;
+            }
+
+            SaveFileDialog saveDialog = new SaveFileDialog();
+
+            saveDialog.Filter = "Text files (*.txt)|*.txt";
+            saveDialog.Title = "Export speed changes";
+            saveDialog.FileName = "SpeedChanges.txt";
+
+            if (saveDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    GestionUsuarios db = new GestionUsuarios();
+
+                    StreamWriter writer = new StreamWriter(saveDialog.FileName);
+
+                    for (int i = 0; i < speedChanges.Count; i++)
+                    {
+                        SpeedChange change = speedChanges[i];
+
+                        DataRow contact = db.ReadCompanyContact(change.GetCompany());
+
+                        string phone = "Unknown";
+                        string email = "Unknown";
+
+                        if (contact != null)
+                        {
+                            phone = contact["phone"].ToString();
+                            email = contact["email"].ToString();
+                        }
+
+                        writer.WriteLine("Flight ID: " + change.GetFlightId());
+                        writer.WriteLine("Company: " + change.GetCompany());
+                        writer.WriteLine("Old speed: " + change.GetOldSpeed());
+                        writer.WriteLine("New speed: " + change.GetNewSpeed());
+                        writer.WriteLine("Old level: FL" + change.GetOldLevel());
+                        writer.WriteLine("New level: FL" + change.GetNewLevel());
+                        writer.WriteLine("Phone: " + phone);
+                        writer.WriteLine("Email: " + email);
+                        writer.WriteLine("--------------------------------");
+                    }
+
+                    writer.Close();
+
+                    MessageBox.Show("File exported successfully.");
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Error exporting the file.");
+                }
             }
         }
 
