@@ -309,5 +309,47 @@ namespace UserDatabase
                 return null;
             }
         }
+
+        // [EXTRA player stats] Returns all the games of one player (oldest first), or null on error.
+        public DataTable GetPlayerScores(string username)
+        {
+            try
+            {
+                EnsureScoresTable();
+
+                string sql = "SELECT points, date FROM scores WHERE username = @username ORDER BY rowid ASC";
+                DataTable scores = new DataTable();
+
+                SQLiteDataAdapter adapter = new SQLiteDataAdapter(sql, cnx);
+                adapter.SelectCommand.Parameters.AddWithValue("@username", username);
+                adapter.Fill(scores);
+
+                return scores;
+            }
+            catch (SQLiteException)
+            {
+                return null;
+            }
+        }
+
+        // [EXTRA player stats] Position in the ranking for a best score: 1 + players with a better best score.
+        public int GetPlayerPosition(int best)
+        {
+            try
+            {
+                string sql = "SELECT username FROM scores GROUP BY username HAVING MAX(points) > @best";
+                DataTable better = new DataTable();
+
+                SQLiteDataAdapter adapter = new SQLiteDataAdapter(sql, cnx);
+                adapter.SelectCommand.Parameters.AddWithValue("@best", best);
+                adapter.Fill(better);
+
+                return better.Rows.Count + 1;
+            }
+            catch (SQLiteException)
+            {
+                return 0;
+            }
+        }
     }
 }

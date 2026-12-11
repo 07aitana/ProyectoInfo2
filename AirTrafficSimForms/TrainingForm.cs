@@ -511,6 +511,7 @@ namespace AirTrafficSimForms
 
             using (Ranking ranking = new Ranking())
             {
+                ranking.SetUsername(username);
                 ranking.ShowDialog(this);
             }
 

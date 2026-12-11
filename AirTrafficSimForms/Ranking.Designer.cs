@@ -35,6 +35,7 @@
             this.rankingGrid = new System.Windows.Forms.DataGridView();
             this.CloseBtn = new System.Windows.Forms.Button();
             this.statusLabel = new System.Windows.Forms.Label();
+            this.StatsBtn = new System.Windows.Forms.Button();
             this.timerShine = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.rankingGrid)).BeginInit();
             this.SuspendLayout();
@@ -77,6 +78,7 @@
             this.rankingGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.rankingGrid.Size = new System.Drawing.Size(600, 340);
             this.rankingGrid.TabIndex = 0;
+            this.rankingGrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.rankingGrid_CellDoubleClick);
             //
             // CloseBtn
             //
@@ -96,6 +98,24 @@
             this.CloseBtn.Text = "CLOSE";
             this.CloseBtn.UseVisualStyleBackColor = false;
             this.CloseBtn.Click += new System.EventHandler(this.CloseBtn_Click);
+            //
+            // StatsBtn
+            //
+            this.StatsBtn.BackColor = System.Drawing.Color.FromArgb(212, 160, 23);
+            this.StatsBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.StatsBtn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(255, 200, 40);
+            this.StatsBtn.FlatAppearance.BorderSize = 2;
+            this.StatsBtn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 200, 40);
+            this.StatsBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.StatsBtn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.StatsBtn.ForeColor = System.Drawing.Color.FromArgb(25, 15, 0);
+            this.StatsBtn.Location = new System.Drawing.Point(20, 700);
+            this.StatsBtn.Name = "StatsBtn";
+            this.StatsBtn.Size = new System.Drawing.Size(200, 40);
+            this.StatsBtn.TabIndex = 3;
+            this.StatsBtn.Text = "\u2605 PLAYER STATS";
+            this.StatsBtn.UseVisualStyleBackColor = false;
+            this.StatsBtn.Click += new System.EventHandler(this.StatsBtn_Click);
             //
             // statusLabel
             //
@@ -123,6 +143,7 @@
             this.CancelButton = this.CloseBtn;
             this.ClientSize = new System.Drawing.Size(640, 756);
             this.Controls.Add(this.CloseBtn);
+            this.Controls.Add(this.StatsBtn);
             this.Controls.Add(this.statusLabel);
             this.Controls.Add(this.rankingGrid);
             this.DoubleBuffered = true;
@@ -147,5 +168,6 @@
         private System.Windows.Forms.Button CloseBtn;
         private System.Windows.Forms.Label statusLabel;
         private System.Windows.Forms.Timer timerShine;
+        private System.Windows.Forms.Button StatsBtn;
     }
 }

@@ -308,5 +308,53 @@ namespace AirTrafficSimForms
                 g.FillEllipse(Brushes.Red, cx - 4, cy - 10, 8, 8);
             }
         }
+
+        // ----- [EXTRA] Player stats (Emma) -----
+
+        string username;
+
+        // Stores the name of the user who is playing, to show their stats by default.
+        public void SetUsername(string username)
+        {
+            this.username = username;
+        }
+
+        // Opens the stats of the selected player, or of the user if no row is selected (sender and e are unused).
+        private void StatsBtn_Click(object sender, EventArgs e)
+        {
+            string selected = username;
+            if (rankingGrid.SelectedRows.Count > 0)
+            {
+                selected = Convert.ToString(rankingGrid.SelectedRows[0].Cells["player"].Value);
+            }
+            else if (selected == null && rankingGrid.Rows.Count > 0)
+            {
+                selected = Convert.ToString(rankingGrid.Rows[0].Cells["player"].Value);
+            }
+
+            if (selected == null)
+            {
+                new GameMessageForm().ShowInfo("No player", "Play a training game first to see your statistics.");
+                return;
+            }
+            OpenStats(selected);
+        }
+
+        // Double click on a row opens the stats of that player (sender is unused).
+        private void rankingGrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                OpenStats(Convert.ToString(rankingGrid.Rows[e.RowIndex].Cells["player"].Value));
+            }
+        }
+
+        // Shows the statistics window of one player.
+        private void OpenStats(string selected)
+        {
+            PlayerStats stats = new PlayerStats();
+            stats.SetPlayer(selected);
+            stats.ShowDialog(this);
+        }
     }
 }
